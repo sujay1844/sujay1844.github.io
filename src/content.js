@@ -92,12 +92,7 @@ export const experience = [
     ['Company settings, run by an AI agent', 'Took company settings from prototype to production, built around an AI agent with an eval suite. Customers set up fiscal calendars, store rules and marketing events by chatting or uploading PDFs, screenshots and CSVs.'],
     ['Preferences for every brand and location', 'Led a redesign of marketing preferences across the database, API and React UI, with brand-wide defaults, location overrides, role-based permissions and an audit log.'],
   ]],
-  ['Edunova', 'Co-founder', 'December 2023 to February 2025', [
-    ['Question papers, written by AI', 'Co-founded an AI question paper startup. Built the LLM agents that turn a user’s requirements into a paper. Any question can be edited or written again.'],
-    ['The backend', 'Built the Go backend, from API design and login to storage, with MongoDB, SQLite and Firebase Auth.'],
-    ['The web app', 'Built most of the React app, where educators choose topics, review each question and follow their grading jobs.'],
-    ['Grading in bulk', 'Built the pipeline around our AI grader. It takes a file of student answers, sends each one to be graded and tracks the job until it’s done.'],
-  ]],
+  ['Edunova', 'Co-founder', 'December 2023 to February 2025', 'An AI startup that writes question papers. I built the LLM agents that turn a user’s requirements into a paper, and the Go backend behind them, from API design and login to storage, with MongoDB, SQLite and Firebase Auth. I also built most of the React app.'],
   ['Research', 'First author', 'August 2024', 'A paper on <a href="https://arxiv.org/abs/2408.12850">predicting how hard a question is</a> within its subject. We scored each question in four ways, using topic modelling, knowledge graphs and information retrieval, then trained a model on those scores to predict its difficulty.'],
 ];
 
