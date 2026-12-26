@@ -1,5 +1,5 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { me, work, loop, earlier, education, how } from './src/content.js';
+import { me, work, experience, education, how } from './src/content.js';
 import { icons } from './src/icons.js';
 import { branded, logosIn } from './src/logos.js';
 
@@ -24,7 +24,9 @@ ${body}
 
 const clip = p => `<video class="clip" style="view-transition-name:${p.id}" src="/media/${p.id}.mp4" poster="/media/${p.id}.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="${p.alt}"></video>`;
 
-const job = ([place, role, when, text]) => `<div class="job"><header><h3>${branded(place)}</h3><p>${role}</p><p class="medium">${when}</p></header><p>${branded(text)}</p></div>`;
+const job = ([place, role, when, details]) => `<div class="job"><header><h3>${branded(place)}</h3><p>${role}</p><p class="medium">${when}</p></header>${Array.isArray(details)
+  ? `<ul class="points">${details.map(([title, text]) => `<li><h4>${title}</h4><p>${branded(text)}</p></li>`).join('')}</ul>`
+  : `<p>${branded(details)}</p>`}</div>`;
 
 const home = page({
   title: `${me.name}, software engineer`,
@@ -45,11 +47,7 @@ const home = page({
   </section>
   <section id="experience">
     <h2>Experience</h2>
-    <div class="job">
-      <header><h3>${branded('Loop AI')}</h3><p>Software Engineer</p><p class="medium">May 2025 to December 2026</p></header>
-      <ul class="points">${loop.map(point => `<li>${branded(point)}</li>`).join('')}</ul>
-    </div>
-    ${earlier.map(job).join('\n    ')}
+    ${experience.map(job).join('\n    ')}
     <h2>Education</h2>
     ${education.map(job).join('\n    ')}
   </section>
