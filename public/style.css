@@ -11,6 +11,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em 
 :focus-visible { outline: 2px solid; outline-offset: 5px }
 img, video { display: block; width: 100%; height: auto }
 .medium { color: var(--soft) }
+.icon { width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: .45em }
+:is(h2, #more span, .project footer a:last-child) > .icon { margin: 0 0 0 .4em }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 14px }
 .top a { display: inline-block; padding-block: 10px; text-decoration: none }
@@ -18,8 +20,8 @@ img, video { display: block; width: 100%; height: auto }
 .name { font-weight: 600 }
 nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 
-.intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--gap); align-items: end; padding-block: clamp(40px, 7vw, 104px) clamp(36px, 4.5vw, 68px) }
-.intro h1 { grid-column: 1 / 9; font-size: clamp(2.2rem, 4.7vw, 4.6rem); line-height: 1.02; letter-spacing: -.035em }
+.intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--gap); align-items: end; padding-block: clamp(28px, 6vh, 104px) clamp(32px, 3.4vw, 56px) }
+.intro h1 { grid-column: 1 / 9; font-size: clamp(2.2rem, 4vw, 4.2rem); line-height: 1.02; letter-spacing: -.035em }
 .intro p { grid-column: 9 / -1 }
 
 .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--gap) }
@@ -27,8 +29,11 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 .clip { aspect-ratio: 16 / 9; object-fit: cover; background: #ddd }
 .label { display: grid; gap: 4px; padding-top: 16px }
 .label h2 { font-size: 1.375rem }
+.label .icon { display: none; width: .6em; height: .6em; vertical-align: .06em; color: var(--soft) }
 .piece:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
 .toggle { font: inherit; color: inherit; background: none; border: 1px solid; border-radius: 99px; padding: 9px 18px; margin-top: 16px; cursor: pointer }
+.toggle .icon { width: .85em; height: .85em; vertical-align: -.06em }
+.toggle.paused .icon + .icon, .toggle:not(.paused) .icon:first-child { display: none }
 .toggle:hover { background: var(--ink); color: var(--bg) }
 
 #experience, #more, footer { margin-top: clamp(88px, 12vw, 184px) }
@@ -46,8 +51,8 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 #more li a { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px var(--gap); align-items: center; padding-block: 16px; text-decoration: none }
 #more img { grid-column: span 2; aspect-ratio: 16 / 9; object-fit: cover }
 #more h3 { grid-column: span 3; font-size: 1.375rem }
-#more li p { grid-column: span 6 }
-#more span { text-align: right; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
+#more li p { grid-column: span 5 }
+#more span { grid-column: span 2; text-align: right; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
 #more li a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
 .how { max-width: 62ch; margin-top: 40px }
 
@@ -57,7 +62,8 @@ footer > h2 { margin-bottom: 12px }
 footer nav { margin-top: 32px }
 footer nav a { padding-block: 10px }
 
-.project .intro h1 { font-size: clamp(2.8rem, 9vw, 8.5rem); line-height: .95; letter-spacing: -.05em }
+.project .intro { padding-block: clamp(20px, 4vh, 72px) clamp(28px, 2.4vw, 40px) }
+.project .intro h1 { font-size: clamp(2.8rem, 6.5vw, 7rem); line-height: .95; letter-spacing: -.05em }
 .project .intro p { font-size: 1.25rem; line-height: 1.4 }
 .show { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px var(--gap); align-items: end }
 .show .clip { grid-column: 1 / 9 }
@@ -75,13 +81,18 @@ footer nav a { padding-block: 10px }
   #more li a { grid-template-columns: 112px 1fr; gap: 2px 16px; align-items: start }
   #more li a > * { grid-column: 2 }
   #more li a > img { grid-column: 1; grid-row: 1 / 4 }
-  .top nav { column-gap: 15px }
+  .quick { position: relative }
+  .quick span { position: absolute; right: 0; clip-path: inset(50%); white-space: nowrap }
+  .quick .icon { width: 22px; height: 22px; margin: 0; vertical-align: -.35em }
+  .top nav { column-gap: 18px }
+  .top [href='#work'] { display: none }
   #more span { text-align: left }
 }
 @media (min-width: 500px) and (max-width: 760px) {
   .piece { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center }
   .label { padding: 0 }
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .label .icon { display: inline } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   @view-transition { navigation: none }

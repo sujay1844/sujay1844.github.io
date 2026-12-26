@@ -1,5 +1,6 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { me, work, loop, earlier, more, how } from './src/content.js';
+import { icons } from './src/icons.js';
 
 const page = ({ title, description, body, className = '', style = '' }) => `<!doctype html>
 <html lang="en">
@@ -27,7 +28,7 @@ const home = page({
   description: me.headline,
   body: `<header class="top">
   <a class="name" href="/">${me.name}</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="${me.resume}">Resume</a><a href="${me.github}">GitHub</a><a href="mailto:${me.email}">Email</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a class="quick" href="${me.resume}">${icons.resume}<span>Resume</span></a><a class="quick" href="${me.github}">${icons.github}<span>GitHub</span></a><a class="quick" href="mailto:${me.email}">${icons.email}<span>Email</span></a></nav>
 </header>
 <main>
   <section class="intro"><h1>${me.headline}</h1><p>${me.about}</p></section>
@@ -35,7 +36,7 @@ const home = page({
     <div class="wall">${work.filter(p => p.featured).map(p => `
       <a class="piece" href="/work/${p.id}.html">
         ${clip(p)}
-        <div class="label"><h2>${p.name}</h2><p>${p.line}</p><p class="medium">${p.medium}</p></div>
+        <div class="label"><h2>${p.name}${icons.play}</h2><p>${p.line}</p><p class="medium">${p.medium}</p></div>
       </a>`).join('')}
     </div>
   </section>
@@ -49,8 +50,8 @@ const home = page({
   </section>
   <section id="more">
     <h2>More projects</h2>
-    <ul>${more.map(([id, name, line, href, action]) => `
-      <li><a href="${href}"><img style="view-transition-name:${id}" src="/media/${id}.jpg" alt="" width="640" height="360" loading="lazy"><h3>${name}</h3><p>${line}</p><span>${action}</span></a></li>`).join('')}
+    <ul>${more.map(([id, name, line, href, action, icon]) => `
+      <li><a href="${href}"><img style="view-transition-name:${id}" src="/media/${id}.jpg" alt="" width="640" height="360" loading="lazy"><h3>${name}</h3><p>${line}</p><span>${action}${icons[icon]}</span></a></li>`).join('')}
     </ul>
     <p class="how">${how}</p>
   </section>
@@ -58,7 +59,7 @@ const home = page({
 <footer>
   <h2>Get in touch</h2>
   <a class="email" href="mailto:${me.email}">${me.email}</a>
-  <nav aria-label="Elsewhere"><a href="${me.resume}">Resume</a><a href="${me.github}">GitHub</a><a href="${me.linkedin}">LinkedIn</a></nav>
+  <nav aria-label="Elsewhere"><a href="${me.resume}">${icons.resume}Resume</a><a href="${me.github}">${icons.github}GitHub</a><a href="${me.linkedin}">${icons.linkedin}LinkedIn</a></nav>
 </footer>`,
 });
 
@@ -69,13 +70,13 @@ const project = (p, i) => {
     description: p.line,
     className: 'project',
     style: Object.entries(p.colors).map(([k, v]) => `--${k}:${v}`).join(';'),
-    body: `<header class="top"><a class="name" href="/#work">${me.name}</a><nav aria-label="Project">${p.live ? `<a href="${p.live}">Try it live</a>` : ''}<a href="${p.code}">Code</a></nav></header>
+    body: `<header class="top"><a class="name" href="/#work">${me.name}</a><nav aria-label="Project">${p.live ? `<a href="${p.live}">${icons.out}Try it live</a>` : ''}<a href="${p.code}">${icons.github}Code</a></nav></header>
 <main>
   <section class="intro"><h1>${p.name}</h1><p>${p.line}</p></section>
-  <div class="show">${clip(p)}<div><p class="medium">${p.medium}</p><button class="toggle" type="button" hidden>Pause clip</button></div></div>
+  <div class="show">${clip(p)}<div><p class="medium">${p.medium}</p><button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div></div>
   <div class="story">${p.story.map(([title, text]) => `<section><h2>${title}</h2><p>${text}</p></section>`).join('')}</div>
 </main>
-<footer><a href="/#work">All work</a><a href="/work/${next.id}.html">Next: ${next.name}</a></footer>`,
+<footer><a href="/#work">${icons.back}All work</a><a href="/work/${next.id}.html">Next: ${next.name}${icons.next}</a></footer>`,
   });
 };
 

@@ -13,7 +13,7 @@ export const me = {
 export const work = [
   {
     id: 'select-linux', name: 'SELECT linux', featured: true,
-    line: 'One SQL query that boots Linux inside an ordinary PostgreSQL database.',
+    line: 'Boot Linux with a SQL query. Delete everything, and ROLLBACK brings it back.',
     medium: 'PL/pgSQL, with no extensions',
     alt: 'A terminal where SELECT * FROM linux prints a kernel log and a shell prompt, then a deleted folder comes back after ROLLBACK.',
     colors: { bg: '#0b0f14', ink: '#eef3f1', soft: '#7fcfa3' },
@@ -29,7 +29,7 @@ export const work = [
   {
     id: 'afterimage', name: 'Afterimage', featured: true,
     line: 'Session replay, written from scratch to find out how tools like PostHog work.',
-    medium: 'TypeScript, SQLite, and a recorder that weighs 7.8 KB',
+    medium: 'TypeScript, SQLite and a 7.8 KB recorder',
     alt: 'A customer presses Pay now in a coffee shop’s checkout and nothing happens. Afterimage then replays the visit and shows the error.',
     colors: { bg: '#12201c', ink: '#f1f8f3', soft: '#74d6ae' },
     code: repo('afterimage'),
@@ -44,7 +44,7 @@ export const work = [
   },
   {
     id: 'one-click', name: 'One click', featured: true,
-    line: 'Press Buy on a lamp, then follow that click a million times slower.',
+    line: 'See what happens in the 416 milliseconds between pressing Buy and a lamp coming on.',
     medium: 'TypeScript, thirteen working layers',
     alt: 'A product page for a lamp. Someone presses Buy, the lamp comes on, and the view moves inside the mouse switch.',
     colors: { bg: '#cfd4d6', ink: '#12161b', soft: '#3b444b' },
@@ -101,11 +101,11 @@ export const earlier = [
 ];
 
 export const more = [
-  ...work.filter(p => !p.featured).map(p => [p.id, p.name, p.line, `/work/${p.id}.html`, 'Open']),
-  ['doodle-derby', 'Doodle Derby', 'Draw a creature, watch it learn to walk, then race it.', 'https://doodle-derby-livid.vercel.app', 'Play'],
-  ['aux-party', 'Aux', 'One song, playing in time on every phone at the party.', 'https://playaux.vercel.app', 'Try it'],
-  ['pagejam', 'Pagejam', 'Write documents and design websites together, live.', repo('pagejam'), 'Code'],
-  ['topped-up', 'Topped Up', 'Shows me which phone in my family needs charging.', repo('topped-up'), 'Code'],
+  ...work.filter(p => !p.featured).map(p => [p.id, p.name, p.line, `/work/${p.id}.html`, 'Open', 'next']),
+  ['doodle-derby', 'Doodle Derby', 'Draw a creature, watch it learn to walk, then race it.', 'https://doodle-derby-livid.vercel.app', 'Play', 'out'],
+  ['aux-party', 'Aux', 'One song, playing in time on every phone at the party.', 'https://playaux.vercel.app', 'Try it', 'out'],
+  ['pagejam', 'Pagejam', 'Write documents and design websites together, live.', repo('pagejam'), 'Code', 'github'],
+  ['topped-up', 'Topped Up', 'Shows me which phone in my family needs charging.', repo('topped-up'), 'Code', 'github'],
 ];
 
 export const how = 'Most of these side projects were built with Claude Code over Christmas 2026. The code is public, commit history included, so you can see how each one came together.';

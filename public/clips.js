@@ -2,7 +2,10 @@ const toggle = document.querySelector('.toggle'), still = matchMedia('(prefers-r
 
 if (toggle) {
   const clip = document.querySelector('.clip');
-  const update = () => { toggle.textContent = clip.paused ? 'Play clip' : 'Pause clip'; };
+  const update = () => {
+    toggle.classList.toggle('paused', clip.paused);
+    toggle.querySelector('span').textContent = clip.paused ? 'Play clip' : 'Pause clip';
+  };
   clip.onplay = clip.onpause = update;
   toggle.onclick = () => clip.paused ? clip.play() : clip.pause();
   toggle.hidden = false;
