@@ -13,7 +13,7 @@ export const me = {
 export const work = [
   {
     id: 'select-linux', name: 'SELECT linux', featured: true,
-    line: 'Boot Linux with a SQL query. Delete everything, and ROLLBACK brings it back.',
+    line: 'Linux, running inside Postgres. Yes, the database.',
     medium: 'PL/pgSQL, with no extensions',
     alt: 'A terminal where SELECT * FROM linux prints a kernel log and a shell prompt, then a deleted folder comes back after ROLLBACK.',
     colors: { bg: '#0b0f14', ink: '#eef3f1', soft: '#7fcfa3' },
@@ -44,7 +44,7 @@ export const work = [
   },
   {
     id: 'one-click', name: 'One click', featured: true,
-    line: 'See what happens in the 416 milliseconds between pressing Buy and a lamp coming on.',
+    line: 'What happens when you press Buy, from frontend to backend and back.',
     medium: 'TypeScript, thirteen working layers',
     alt: 'A product page for a lamp. Someone presses Buy, the lamp comes on, and the view moves inside the mouse switch.',
     colors: { bg: '#cfd4d6', ink: '#12161b', soft: '#3b444b' },
@@ -100,11 +100,17 @@ export const earlier = [
   ['PES University', 'B.Tech in Computer Science', '2022 to 2026', 'AI and machine learning, with a CGPA of 8.70. I led the machine learning club’s technical team, and won the IEEE PES Hackathon and the IEEE NITK Capture the Flag.'],
 ];
 
+const own = id => {
+  const { name, line } = work.find(p => p.id === id);
+  return [id, name, line, `/work/${id}.html`, 'Open', 'next'];
+};
+
 export const more = [
-  ...work.filter(p => !p.featured).map(p => [p.id, p.name, p.line, `/work/${p.id}.html`, 'Open', 'next']),
+  own('all-the-way-down'),
+  ['pagejam', 'Pagejam', 'Write documents and design websites together, live.', repo('pagejam'), 'Code', 'github'],
+  own('palimpsest'),
   ['doodle-derby', 'Doodle Derby', 'Draw a creature, watch it learn to walk, then race it.', 'https://doodle-derby-livid.vercel.app', 'Play', 'out'],
   ['aux-party', 'Aux', 'One song, playing in time on every phone at the party.', 'https://playaux.vercel.app', 'Try it', 'out'],
-  ['pagejam', 'Pagejam', 'Write documents and design websites together, live.', repo('pagejam'), 'Code', 'github'],
   ['topped-up', 'Topped Up', 'Shows me which phone in my family needs charging.', repo('topped-up'), 'Code', 'github'],
 ];
 
