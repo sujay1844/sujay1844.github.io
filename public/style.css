@@ -12,7 +12,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em 
 img, video { display: block; width: 100%; height: auto }
 .medium { color: var(--soft) }
 .icon { width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: .45em }
-:is(h2, #more span, .project footer a:last-child) > .icon { margin: 0 0 0 .4em }
+:is(h2, #more span, .project footer a) > .icon { margin: 0 0 0 .4em }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 14px }
 .top a { display: inline-block; padding-block: 10px; text-decoration: none }
@@ -31,7 +31,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 .label h2 { font-size: 1.375rem }
 .label .icon { display: none; width: .6em; height: .6em; vertical-align: .06em; color: var(--soft) }
 .piece:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
-.toggle { font: inherit; color: inherit; background: none; border: 1px solid; border-radius: 99px; padding: 9px 18px; margin-top: 16px; cursor: pointer }
+.toggle { font: inherit; color: inherit; background: none; border: 1px solid; border-radius: 99px; padding: 9px 18px; cursor: pointer }
 .toggle .icon { width: .85em; height: .85em; vertical-align: -.06em }
 .toggle.paused .icon + .icon, .toggle:not(.paused) .icon:first-child { display: none }
 .toggle:hover { background: var(--ink); color: var(--bg) }
@@ -62,21 +62,24 @@ footer > h2 { margin-bottom: 12px }
 footer nav { margin-top: 32px }
 footer nav a { padding-block: 10px }
 
-.project .intro { padding-block: clamp(20px, 4vh, 72px) clamp(28px, 2.4vw, 40px) }
-.project .intro h1 { font-size: clamp(2.8rem, 6.5vw, 7rem); line-height: .95; letter-spacing: -.05em }
-.project .intro p { font-size: 1.25rem; line-height: 1.4 }
-.show { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px var(--gap); align-items: end }
-.show .clip { grid-column: 1 / 9 }
-.show div { grid-column: 9 / -1 }
-.story { margin-top: clamp(56px, 8vw, 120px) }
-.story section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px var(--gap); padding-block: clamp(20px, 2.4vw, 36px) }
-.story h2 { grid-column: span 4; font-size: 1.375rem }
-.story p { grid-column: 5 / 12; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.45 }
-.project footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 1.375rem }
+.project { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh }
+.project main { display: grid; grid-template-columns: 5fr 8fr; gap: 32px clamp(32px, 4.5vw, 72px); align-items: center; padding-block: 24px }
+.pitch h1 { font-size: clamp(2.8rem, 4.8vw, 5rem); line-height: .98; letter-spacing: -.045em }
+.pitch p { font-size: 1.25rem; line-height: 1.4; margin-block: 20px 28px }
+.actions { display: flex; flex-wrap: wrap; gap: 12px }
+.actions a { font-size: 1.125rem; font-weight: 500; padding: 14px 24px; border: 1.5px solid; border-radius: 99px; text-decoration: none }
+.actions a:first-child, .actions a:hover { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.actions a:first-child:hover { background: none; color: var(--ink) }
+.show { display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; align-items: center }
+.show .clip { grid-column: 1 / -1; background: none }
+.project footer { margin: 0; padding-block: 20px 32px; font-size: 1.125rem; text-align: right }
+.project footer a { display: inline-block; padding-block: 8px }
 
 @media (max-width: 760px) {
   .wall { grid-template-columns: 1fr }
-  .intro > *, .show > *, .job > *, .job > :last-child, .story section > * { grid-column: 1 / -1 !important }
+  .project main { grid-template-columns: 1fr; align-content: start }
+  .actions a { flex: 1 0 auto; min-width: max-content; font-size: 1rem; padding-inline: 12px; text-align: center }
+  .intro > *, .job > *, .job > :last-child { grid-column: 1 / -1 !important }
   .stories { grid-template-columns: 1fr; gap: 28px }
   #more li a { grid-template-columns: 112px 1fr; gap: 2px 16px; align-items: start }
   #more li a > * { grid-column: 2 }

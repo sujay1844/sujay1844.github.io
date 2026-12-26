@@ -1,5 +1,5 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { me, work, loop, earlier, more, how } from './src/content.js';
+import { me, work, loop, earlier, how } from './src/content.js';
 import { icons } from './src/icons.js';
 
 const page = ({ title, description, body, className = '', style = '' }) => `<!doctype html>
@@ -50,8 +50,8 @@ const home = page({
   </section>
   <section id="more">
     <h2>More projects</h2>
-    <ul>${more.map(([id, name, line, href, action, icon]) => `
-      <li><a href="${href}"><img style="view-transition-name:${id}" src="/media/${id}.jpg" alt="" width="640" height="360" loading="lazy"><h3>${name}</h3><p>${line}</p><span>${action}${icons[icon]}</span></a></li>`).join('')}
+    <ul>${work.filter(p => !p.featured).map(p => `
+      <li><a href="/work/${p.id}.html"><img style="view-transition-name:${p.id}" src="/media/${p.id}.jpg" alt="" width="1280" height="720" loading="lazy"><h3>${p.name}</h3><p>${p.line}</p><span>Open${icons.next}</span></a></li>`).join('')}
     </ul>
     <p class="how">${how}</p>
   </section>
@@ -70,13 +70,16 @@ const project = (p, i) => {
     description: p.line,
     className: 'project',
     style: Object.entries(p.colors).map(([k, v]) => `--${k}:${v}`).join(';'),
-    body: `<header class="top"><a class="name" href="/#work">${me.name}</a><nav aria-label="Project">${p.live ? `<a href="${p.live}">${icons.out}Try it live</a>` : ''}<a href="${p.code}">${icons.github}Code</a></nav></header>
+    body: `<header class="top"><a class="name" href="/">${me.name}</a><nav aria-label="Main"><a href="/#work">${icons.back}All projects</a></nav></header>
 <main>
-  <section class="intro"><h1>${p.name}</h1><p>${p.line}</p></section>
-  <div class="show">${clip(p)}<div><p class="medium">${p.medium}</p><button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div></div>
-  <div class="story">${p.story.map(([title, text]) => `<section><h2>${title}</h2><p>${text}</p></section>`).join('')}</div>
+  <div class="pitch">
+    <h1>${p.name}</h1>
+    <p>${p.line}</p>
+    <div class="actions">${[p.demo, ['View the code', p.code, 'github']].filter(Boolean).map(([label, href, icon]) => `<a href="${href}">${icons[icon]}${label}</a>`).join('')}</div>
+  </div>
+  <div class="show">${clip(p)}<p class="medium">${p.medium}</p><button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div>
 </main>
-<footer><a href="/#work">${icons.back}All work</a><a href="/work/${next.id}.html">Next: ${next.name}${icons.next}</a></footer>`,
+<footer><a href="/work/${next.id}.html">Next: ${next.name}${icons.next}</a></footer>`,
   });
 };
 
