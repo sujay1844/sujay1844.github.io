@@ -21,7 +21,6 @@ ${body}
 </html>`;
 
 const clip = p => `<video class="clip" style="view-transition-name:${p.id}" src="/media/${p.id}.mp4" poster="/media/${p.id}.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="${p.alt}"></video>`;
-const toggle = '<button class="toggle" type="button" hidden>Pause clips</button>';
 
 const home = page({
   title: `${me.name}, software engineer`,
@@ -39,7 +38,6 @@ const home = page({
         <div class="label"><h2>${p.name}</h2><p>${p.line}</p><p class="medium">${p.medium}</p></div>
       </a>`).join('')}
     </div>
-    ${toggle}
   </section>
   <section id="experience">
     <h2>Experience</h2>
@@ -74,8 +72,7 @@ const project = (p, i) => {
     body: `<header class="top"><a class="name" href="/#work">${me.name}</a><nav aria-label="Project">${p.live ? `<a href="${p.live}">Try it live</a>` : ''}<a href="${p.code}">Code</a></nav></header>
 <main>
   <section class="intro"><h1>${p.name}</h1><p>${p.line}</p></section>
-  ${clip(p)}
-  <div class="under"><p class="medium">${p.medium}</p>${toggle}</div>
+  <div class="show">${clip(p)}<div><p class="medium">${p.medium}</p><button class="toggle" type="button" hidden>Pause clip</button></div></div>
   <div class="story">${p.story.map(([title, text]) => `<section><h2>${title}</h2><p>${text}</p></section>`).join('')}</div>
 </main>
 <footer><a href="/#work">All work</a><a href="/work/${next.id}.html">Next: ${next.name}</a></footer>`,

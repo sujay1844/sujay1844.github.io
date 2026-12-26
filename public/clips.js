@@ -1,15 +1,17 @@
-const clips = document.querySelectorAll('.clip'), toggle = document.querySelector('.toggle'), visible = new Set();
-let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toggle = document.querySelector('.toggle'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const update = () => {
-  for (const clip of clips) playing && visible.has(clip) ? clip.play().catch(() => {}) : clip.pause();
-  toggle.textContent = `${playing ? 'Pause' : 'Play'} ${clips.length > 1 ? 'clips' : 'clip'}`;
-};
-const watch = new IntersectionObserver(entries => {
-  for (const { target, isIntersecting } of entries) visible[isIntersecting ? 'add' : 'delete'](target);
+if (toggle) {
+  const clip = document.querySelector('.clip');
+  const update = () => { toggle.textContent = clip.paused ? 'Play clip' : 'Pause clip'; };
+  clip.onplay = clip.onpause = update;
+  toggle.onclick = () => clip.paused ? clip.play() : clip.pause();
+  toggle.hidden = false;
   update();
-}, { threshold: 0.25 });
-clips.forEach(clip => watch.observe(clip));
+  if (!still) clip.play().catch(() => {});
+}
 
-toggle.hidden = false;
-toggle.onclick = () => { playing = !playing; update(); };
+if (!still) for (const piece of document.querySelectorAll('.piece')) {
+  const clip = piece.querySelector('.clip');
+  piece.onmouseenter = piece.onfocus = () => clip.play().catch(() => {});
+  piece.onmouseleave = piece.onblur = () => clip.load(); // back to the still
+}
