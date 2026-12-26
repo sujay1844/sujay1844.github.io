@@ -12,22 +12,7 @@ export const me = {
 
 export const work = [
   {
-    id: 'all-the-way-down', name: 'All the way down', size: 'full',
-    line: 'A handheld game you can zoom into until you reach the transistors running it.',
-    medium: '27,840 NAND gates, WebAssembly, WebGL and Rust',
-    alt: 'A handheld console playing a falling blocks game. The camera zooms through its screen and chip down to one transistor.',
-    colors: { bg: '#0f6b66', ink: '#fff6e8', soft: '#cfe5dc' },
-    live: 'https://all-the-way-down-nine.vercel.app', code: repo('all-the-way-down'),
-    story: [
-      ['What it is', 'Play a game, then scroll in. You pass the screen, the memory, the processor and its wires, and end at one NAND gate made of four transistors. It is a single picture, and all of it is running the game you were just playing.'],
-      ['The hard part', 'Simulating every gate is slow, and a game has to be playable. The page turns the chip’s logic into WebAssembly in which a pair of instructions works out up to 32 gates at once. That gives about two million clocks a second, with every logic gate evaluated on every clock.'],
-      ['What you can break', 'Pick any wire inside the processor and hold it at 0 or 1. The page builds a new WebAssembly module for the damaged chip and the game carries on, sometimes badly. Rewind undoes the damage.'],
-      ['How I know it works', 'A separate program reads the circuit back from 1.17 million bare rectangles, with no names to help it, and the result matches the design wire for wire. Remove one of the 144,471 connections between layers and the check fails.'],
-      ['What is simplified', 'Memory is an ordinary array drawn as a grid of bytes. It isn’t built from gates.'],
-    ],
-  },
-  {
-    id: 'select-linux', name: 'SELECT linux', size: 'wide',
+    id: 'select-linux', name: 'SELECT linux', featured: true,
     line: 'One SQL query that boots Linux inside an ordinary PostgreSQL database.',
     medium: 'PL/pgSQL, with no extensions',
     alt: 'A terminal where SELECT * FROM linux prints a kernel log and a shell prompt, then a deleted folder comes back after ROLLBACK.',
@@ -42,7 +27,23 @@ export const work = [
     ],
   },
   {
-    id: 'one-click', name: 'One click', size: 'narrow',
+    id: 'afterimage', name: 'Afterimage', featured: true,
+    line: 'Session replay, written from scratch to find out how tools like PostHog work.',
+    medium: 'TypeScript, SQLite, and a recorder that weighs 7.8 KB',
+    alt: 'A customer presses Pay now in a coffee shop’s checkout and nothing happens. Afterimage then replays the visit and shows the error.',
+    colors: { bg: '#12201c', ink: '#f1f8f3', soft: '#74d6ae' },
+    code: repo('afterimage'),
+    story: [
+      ['What it is', 'It records what happens on a web page and plays it back, so you can see what went wrong for someone. A replay isn’t a video. The recorder sends the page once, then every change to it, and the player builds the page again. A 20-second visit takes about 30 KB.'],
+      ['The hard part', 'A browser will tell you that something was added or moved, but by then it may have moved again, or gone. Replaying those notes one by one goes wrong in dozens of small ways. So the recorder uses them only to learn what was touched, then asks the page where each thing ended up.'],
+      ['What you can do with it', 'Search for “payment failed” and jump to the second someone saw it. Or turn a visit into a Playwright test, which fails while the bug is there and passes once it’s fixed.'],
+      ['Next to the real thing', 'rrweb is the library behind PostHog’s replay, and it does more than this. On what both can do, this recorder is 7.8 KB against 57.8 KB, and shuffling 1,000 rows sends 9 KB against 80 KB. rrweb is faster when a page makes many tiny changes.'],
+      ['How I know it works', 'Tests edit pages at random, replay the changes in a browser and on the server, and compare every node. Another test kills the server three times while data is coming in, then checks that everything it had confirmed is still there.'],
+      ['Its limits', 'It doesn’t record canvas or video, and it has only been tested in Chrome.'],
+    ],
+  },
+  {
+    id: 'one-click', name: 'One click', featured: true,
     line: 'Press Buy on a lamp, then follow that click a million times slower.',
     medium: 'TypeScript, thirteen working layers',
     alt: 'A product page for a lamp. Someone presses Buy, the lamp comes on, and the view moves inside the mouse switch.',
@@ -56,7 +57,22 @@ export const work = [
     ],
   },
   {
-    id: 'palimpsest', name: 'Palimpsest', size: 'full',
+    id: 'all-the-way-down', name: 'All the way down',
+    line: 'A handheld game you can zoom into until you reach the transistors running it.',
+    medium: '27,840 NAND gates, WebAssembly, WebGL and Rust',
+    alt: 'A handheld console playing a falling blocks game. The camera zooms through its screen and chip down to one transistor.',
+    colors: { bg: '#0f6b66', ink: '#fff6e8', soft: '#cfe5dc' },
+    live: 'https://all-the-way-down-nine.vercel.app', code: repo('all-the-way-down'),
+    story: [
+      ['What it is', 'Play a game, then scroll in. You pass the screen, the memory, the processor and its wires, and end at one NAND gate made of four transistors. It is a single picture, and all of it is running the game you were just playing.'],
+      ['The hard part', 'Simulating every gate is slow, and a game has to be playable. The page turns the chip’s logic into WebAssembly in which a pair of instructions works out up to 32 gates at once. That gives about two million clocks a second, with every logic gate evaluated on every clock.'],
+      ['What you can break', 'Pick any wire inside the processor and hold it at 0 or 1. The page builds a new WebAssembly module for the damaged chip and the game carries on, sometimes badly. Rewind undoes the damage.'],
+      ['How I know it works', 'A separate program reads the circuit back from 1.17 million bare rectangles, with no names to help it, and the result matches the design wire for wire. Remove one of the 144,471 connections between layers and the check fails.'],
+      ['What is simplified', 'Memory is an ordinary array drawn as a grid of bytes. It isn’t built from gates.'],
+    ],
+  },
+  {
+    id: 'palimpsest', name: 'Palimpsest',
     line: 'A planet grown from one word, with 6,000 years of history you can question.',
     medium: 'TypeScript and three.js, with no image, model or data files',
     alt: 'A planet seen from space. The camera flies down through the clouds to a walled city on a river.',
@@ -85,10 +101,10 @@ export const earlier = [
 ];
 
 export const more = [
+  ...work.filter(p => !p.featured).map(p => [p.id, p.name, p.line, `/work/${p.id}.html`, 'Open']),
   ['doodle-derby', 'Doodle Derby', 'Draw a creature, watch it learn to walk, then race it.', 'https://doodle-derby-livid.vercel.app', 'Play'],
   ['aux-party', 'Aux', 'One song, playing in time on every phone at the party.', 'https://playaux.vercel.app', 'Try it'],
   ['pagejam', 'Pagejam', 'Write documents and design websites together, live.', repo('pagejam'), 'Code'],
-  ['afterimage', 'Afterimage', 'Session replay, written from scratch to find out how it works.', repo('afterimage'), 'Code'],
   ['topped-up', 'Topped Up', 'Shows me which phone in my family needs charging.', repo('topped-up'), 'Code'],
 ];
 

@@ -33,8 +33,8 @@ const home = page({
 <main>
   <section class="intro"><h1>${me.headline}</h1><p>${me.about}</p></section>
   <section id="work" aria-label="Selected work">
-    <div class="wall">${work.map(p => `
-      <a class="piece ${p.size}" href="/work/${p.id}.html">
+    <div class="wall">${work.filter(p => p.featured).map(p => `
+      <a class="piece" href="/work/${p.id}.html">
         ${clip(p)}
         <div class="label"><h2>${p.name}</h2><p>${p.line}</p><p class="medium">${p.medium}</p></div>
       </a>`).join('')}
@@ -52,7 +52,7 @@ const home = page({
   <section id="more">
     <h2>More projects</h2>
     <ul>${more.map(([id, name, line, href, action]) => `
-      <li><a href="${href}"><img src="/media/${id}.jpg" alt="" width="640" height="360" loading="lazy"><h3>${name}</h3><p>${line}</p><span>${action}</span></a></li>`).join('')}
+      <li><a href="${href}"><img style="view-transition-name:${id}" src="/media/${id}.jpg" alt="" width="640" height="360" loading="lazy"><h3>${name}</h3><p>${line}</p><span>${action}</span></a></li>`).join('')}
     </ul>
     <p class="how">${how}</p>
   </section>

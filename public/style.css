@@ -22,18 +22,14 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 .intro h1 { grid-column: 1 / 9; font-size: clamp(2.2rem, 4.7vw, 4.6rem); line-height: 1.02; letter-spacing: -.035em }
 .intro p { grid-column: 9 / -1 }
 
-.wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 7vw, 112px) var(--gap) }
-.piece { grid-column: 1 / -1; text-decoration: none }
-.wide { grid-column: span 7 }
-.narrow { grid-column: span 5; align-self: end }
+.wall { display: grid; gap: clamp(48px, 7vw, 112px) }
+.piece { text-decoration: none }
 .clip { aspect-ratio: 16 / 9; object-fit: cover; background: #ddd }
-.label { padding-top: 16px }
-.label h2 { font-size: 1.375rem; margin-bottom: 4px }
+.label { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px var(--gap); padding-top: 16px }
+.label h2 { grid-column: span 3; font-size: 1.375rem }
 .piece:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
-.full .label { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px var(--gap) }
-.full .label h2 { grid-column: span 3 }
-.full .label p { grid-column: span 5 }
-.full .label .medium { grid-column: span 4 }
+.label p { grid-column: span 5 }
+.label .medium { grid-column: span 4 }
 .toggle { font: inherit; color: inherit; background: none; border: 1px solid; border-radius: 99px; padding: 9px 18px; margin-top: 40px; cursor: pointer }
 .toggle:hover { background: var(--ink); color: var(--bg) }
 
@@ -74,7 +70,7 @@ footer nav a { padding-block: 10px }
 .project footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 1.375rem }
 
 @media (max-width: 760px) {
-  .intro > *, .wide, .narrow, .full .label > *, .job > *, .job > :last-child, .story section > * { grid-column: 1 / -1 !important }
+  .intro > *, .label > *, .job > *, .job > :last-child, .story section > * { grid-column: 1 / -1 !important }
   .stories { grid-template-columns: 1fr; gap: 28px }
   #more li a { grid-template-columns: 112px 1fr; gap: 2px 16px; align-items: start }
   #more li a > * { grid-column: 2 }
