@@ -86,15 +86,18 @@ export const work = [
 ];
 
 export const loop = [
-  ['A marketing product for restaurants', 'I was one of two engineers who owned it, across frontend, backend and data. It launched 100,000+ campaigns for 150+ brands in 2026. I also led the redesign of its most used screens, after studying 40+ customer calls, usage data and support tickets.'],
-  ['Company settings, run by an AI agent', 'I took this from prototype to production, with an eval suite behind the agent. Customers set up fiscal calendars, store rules and marketing events by chatting, or by uploading a PDF, a screenshot or a CSV.'],
-  ['Customer onboarding', 'I led the automation. A Temporal workflow loads 13 data sources, and the ops team approves the key steps in a React dashboard. It has run for 200+ customers.'],
-  ['Making things cheaper and safer', 'I cut one BigQuery query from 308 GB to 40 MB, and another from 122 GB to 12 GB a call. I also built the pull request sandboxes where engineers test a change across the whole product, away from production.'],
+  'Owned a marketing automation product across frontend, backend and data, as one of two engineers. It launched 100,000+ campaigns for 150+ restaurant brands in 2026.',
+  'Led a redesign of the product’s most used screens. Studied 40+ customer calls, PostHog behaviour and support tickets to decide what to change, then built the new pages in React.',
+  'Took company settings from prototype to production, built around an AI agent with an eval suite. Customers set up fiscal calendars, store rules and marketing events by chatting or uploading PDFs, screenshots and CSVs.',
+  'Led a redesign of marketing preferences across the database, API and React UI, with brand-wide defaults, location overrides, role-based permissions and an audit log.',
 ];
 
 export const earlier = [
   ['Edunova', 'Co-founder', 'December 2023 to February 2025', 'An AI startup that writes question papers. I built the agents that turn a set of requirements into a paper, and the Go backend.'],
-  ['Research', 'First author', 'August 2024', 'A paper on <a href="https://arxiv.org/abs/2408.12850">predicting how hard a question is</a>, presented at a conference in London.'],
+  ['Research', 'First author', 'August 2024', 'A paper on <a href="https://arxiv.org/abs/2408.12850">predicting how hard a question is</a> within its subject. We scored each question in four ways, using topic modelling, knowledge graphs and information retrieval, then trained a model on those scores to predict its difficulty.'],
+];
+
+export const education = [
   ['PES University', 'B.Tech in Computer Science', '2022 to 2026', 'AI and machine learning, with a CGPA of 8.70. I led the machine learning club’s technical team, and won the IEEE PES Hackathon and the IEEE NITK Capture the Flag.'],
 ];
 
