@@ -1,0 +1,88 @@
+@view-transition { navigation: auto }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1) }
+
+:root { color-scheme: light; --bg: #f7f7f5; --ink: #161616; --soft: #5c5c58; --gap: clamp(16px, 2.4vw, 36px); --edge: max(4vw, 18px) }
+* { box-sizing: border-box; min-width: 0; margin: 0 }
+html { scroll-behavior: smooth }
+body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 'Schibsted Grotesk', system-ui, sans-serif; padding-inline: var(--edge); -webkit-font-smoothing: antialiased }
+h1, h2, h3, h4 { font-weight: 500; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance }
+p { text-wrap: pretty }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em }
+:focus-visible { outline: 2px solid; outline-offset: 5px }
+img, video { display: block; width: 100%; height: auto }
+.medium { color: var(--soft) }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 14px }
+.top a { display: inline-block; padding-block: 10px; text-decoration: none }
+.top a:hover { text-decoration: underline }
+.name { font-weight: 600 }
+nav { display: flex; flex-wrap: wrap; gap: 0 22px }
+
+.intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--gap); align-items: end; padding-block: clamp(40px, 7vw, 104px) clamp(36px, 4.5vw, 68px) }
+.intro h1 { grid-column: 1 / 9; font-size: clamp(2.2rem, 4.7vw, 4.6rem); line-height: 1.02; letter-spacing: -.035em }
+.intro p { grid-column: 9 / -1 }
+
+.wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 7vw, 112px) var(--gap) }
+.piece { grid-column: 1 / -1; text-decoration: none }
+.wide { grid-column: span 7 }
+.narrow { grid-column: span 5; align-self: end }
+.clip { aspect-ratio: 16 / 9; object-fit: cover; background: #ddd }
+.label { padding-top: 16px }
+.label h2 { font-size: 1.375rem; margin-bottom: 4px }
+.piece:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
+.full .label { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px var(--gap) }
+.full .label h2 { grid-column: span 3 }
+.full .label p { grid-column: span 5 }
+.full .label .medium { grid-column: span 4 }
+.toggle { font: inherit; color: inherit; background: none; border: 1px solid; border-radius: 99px; padding: 9px 18px; margin-top: 40px; cursor: pointer }
+.toggle:hover { background: var(--ink); color: var(--bg) }
+
+#experience, #more, footer { margin-top: clamp(88px, 12vw, 184px) }
+#experience > h2, #more > h2, footer > h2 { font-size: clamp(1.8rem, 3.2vw, 3rem); letter-spacing: -.03em; margin-bottom: clamp(28px, 4vw, 56px) }
+.job { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px var(--gap); padding-block: 28px; border-top: 1px solid #d5d5d0 }
+.job > header { grid-column: span 4 }
+.job > :last-child { grid-column: 5 / -1 }
+.job > p { max-width: 62ch }
+.job h3 { font-size: 1.375rem; margin-bottom: 4px }
+.stories { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--gap); padding-bottom: 28px }
+.stories h4 { font-size: 1.375rem; margin-bottom: 10px }
+
+#more ul { list-style: none; padding: 0 }
+#more li { border-top: 1px solid #d5d5d0 }
+#more li a { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px var(--gap); align-items: center; padding-block: 16px; text-decoration: none }
+#more img { grid-column: span 2; aspect-ratio: 16 / 9; object-fit: cover }
+#more h3 { grid-column: span 3; font-size: 1.375rem }
+#more li p { grid-column: span 6 }
+#more span { text-align: right; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
+#more li a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
+.how { max-width: 62ch; margin-top: 40px }
+
+footer { padding-bottom: 48px }
+footer > h2 { margin-bottom: 12px }
+.email { font-size: clamp(1.45rem, 6.2vw, 6rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.2; text-decoration-thickness: .04em; text-underline-offset: .12em }
+footer nav { margin-top: 32px }
+footer nav a { padding-block: 10px }
+
+.project .intro h1 { font-size: clamp(2.8rem, 9vw, 8.5rem); line-height: .95; letter-spacing: -.05em }
+.project .intro p { font-size: 1.25rem; line-height: 1.4 }
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-top: 18px }
+.under .toggle { margin: 0 }
+.story { margin-top: clamp(56px, 8vw, 120px) }
+.story section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px var(--gap); padding-block: clamp(20px, 2.4vw, 36px) }
+.story h2 { grid-column: span 4; font-size: 1.375rem }
+.story p { grid-column: 5 / 12; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.45 }
+.project footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 1.375rem }
+
+@media (max-width: 760px) {
+  .intro > *, .wide, .narrow, .full .label > *, .job > *, .job > :last-child, .story section > * { grid-column: 1 / -1 !important }
+  .stories { grid-template-columns: 1fr; gap: 28px }
+  #more li a { grid-template-columns: 112px 1fr; gap: 2px 16px; align-items: start }
+  #more li a > * { grid-column: 2 }
+  #more li a > img { grid-column: 1; grid-row: 1 / 4 }
+  .top nav { column-gap: 15px }
+  #more span { text-align: left }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  @view-transition { navigation: none }
+}

@@ -1,0 +1,90 @@
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { me, work, loop, earlier, more, how } from './src/content.js';
+
+const page = ({ title, description, body, className = '', style = '' }) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23161616'/><rect x='8' y='8' width='16' height='16' fill='%23f7f7f5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script src="/clips.js" defer></script>
+</head>
+<body class="${className}" style="${style}">
+${body}
+</body>
+</html>`;
+
+const clip = p => `<video class="clip" style="view-transition-name:${p.id}" src="/media/${p.id}.mp4" poster="/media/${p.id}.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="${p.alt}"></video>`;
+const toggle = '<button class="toggle" type="button" hidden>Pause clips</button>';
+
+const home = page({
+  title: `${me.name}, software engineer`,
+  description: me.headline,
+  body: `<header class="top">
+  <a class="name" href="/">${me.name}</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="${me.resume}">Resume</a><a href="${me.github}">GitHub</a><a href="mailto:${me.email}">Email</a></nav>
+</header>
+<main>
+  <section class="intro"><h1>${me.headline}</h1><p>${me.about}</p></section>
+  <section id="work" aria-label="Selected work">
+    <div class="wall">${work.map(p => `
+      <a class="piece ${p.size}" href="/work/${p.id}.html">
+        ${clip(p)}
+        <div class="label"><h2>${p.name}</h2><p>${p.line}</p><p class="medium">${p.medium}</p></div>
+      </a>`).join('')}
+    </div>
+    ${toggle}
+  </section>
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="job">
+      <header><h3>Loop AI</h3><p>Software Engineer</p><p class="medium">May 2025 to December 2026</p></header>
+      <div class="stories">${loop.map(([title, text]) => `<article><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>
+    </div>
+    ${earlier.map(([place, role, when, text]) => `<div class="job"><header><h3>${place}</h3><p>${role}</p><p class="medium">${when}</p></header><p>${text}</p></div>`).join('\n    ')}
+  </section>
+  <section id="more">
+    <h2>More projects</h2>
+    <ul>${more.map(([id, name, line, href, action]) => `
+      <li><a href="${href}"><img src="/media/${id}.jpg" alt="" width="640" height="360" loading="lazy"><h3>${name}</h3><p>${line}</p><span>${action}</span></a></li>`).join('')}
+    </ul>
+    <p class="how">${how}</p>
+  </section>
+</main>
+<footer>
+  <h2>Get in touch</h2>
+  <a class="email" href="mailto:${me.email}">${me.email}</a>
+  <nav aria-label="Elsewhere"><a href="${me.resume}">Resume</a><a href="${me.github}">GitHub</a><a href="${me.linkedin}">LinkedIn</a></nav>
+</footer>`,
+});
+
+const project = (p, i) => {
+  const next = work[(i + 1) % work.length];
+  return page({
+    title: `${p.name}, by ${me.name}`,
+    description: p.line,
+    className: 'project',
+    style: Object.entries(p.colors).map(([k, v]) => `--${k}:${v}`).join(';'),
+    body: `<header class="top"><a class="name" href="/#work">${me.name}</a><nav aria-label="Project">${p.live ? `<a href="${p.live}">Try it live</a>` : ''}<a href="${p.code}">Code</a></nav></header>
+<main>
+  <section class="intro"><h1>${p.name}</h1><p>${p.line}</p></section>
+  ${clip(p)}
+  <div class="under"><p class="medium">${p.medium}</p>${toggle}</div>
+  <div class="story">${p.story.map(([title, text]) => `<section><h2>${title}</h2><p>${text}</p></section>`).join('')}</div>
+</main>
+<footer><a href="/#work">All work</a><a href="/work/${next.id}.html">Next: ${next.name}</a></footer>`,
+  });
+};
+
+const out = new URL('dist/', import.meta.url);
+rmSync(out, { recursive: true, force: true });
+cpSync(new URL('public/', import.meta.url), out, { recursive: true });
+mkdirSync(new URL('work/', out));
+writeFileSync(new URL('index.html', out), home);
+work.forEach((p, i) => writeFileSync(new URL(`work/${p.id}.html`, out), project(p, i)));
