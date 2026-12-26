@@ -13,8 +13,8 @@ export const me = {
 export const work = [
   {
     id: 'select-linux', name: 'SELECT linux', featured: true,
-    line: 'Linux, running inside Postgres. Yes, the database.',
-    medium: 'PL/pgSQL, with no extensions',
+    line: 'Unmodified Linux 6.12, booting inside Postgres on a RISC-V CPU written in PL/pgSQL.',
+    medium: 'RV32IMA with virtual memory, no C extensions',
     alt: 'A terminal where SELECT * FROM linux prints a kernel log and a shell prompt, then a deleted folder comes back after ROLLBACK.',
     colors: { bg: '#0b0f14', ink: '#eef3f1', soft: '#7fcfa3' },
     code: repo('select-linux'),
