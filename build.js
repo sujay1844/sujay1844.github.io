@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { me, work, loop, earlier, how } from './src/content.js';
 import { icons } from './src/icons.js';
+import { branded, logosIn } from './src/logos.js';
 
 const page = ({ title, description, body, className = '', style = '' }) => `<!doctype html>
 <html lang="en">
@@ -36,24 +37,24 @@ const home = page({
     <div class="wall">${work.filter(p => p.featured).map(p => `
       <a class="piece" href="/work/${p.id}.html">
         ${clip(p)}
-        <div class="label"><h2>${p.name}${icons.play}</h2><p>${p.line}</p><p class="medium">${p.medium}</p></div>
+        <div class="label"><h2>${p.name}${icons.play}</h2><p>${branded(p.line)}</p><p class="medium">${branded(p.medium)}</p></div>
       </a>`).join('')}
     </div>
   </section>
   <section id="experience">
     <h2>Experience</h2>
     <div class="job">
-      <header><h3>Loop AI</h3><p>Software Engineer</p><p class="medium">May 2025 to December 2026</p></header>
-      <div class="stories">${loop.map(([title, text]) => `<article><h4>${title}</h4><p>${text}</p></article>`).join('')}</div>
+      <header><h3>${branded('Loop AI')}</h3><p>Software Engineer</p><p class="medium">May 2025 to December 2026</p></header>
+      <div class="stories">${loop.map(([title, text]) => `<article><h4>${title}</h4><p>${branded(text)}</p></article>`).join('')}</div>
     </div>
-    ${earlier.map(([place, role, when, text]) => `<div class="job"><header><h3>${place}</h3><p>${role}</p><p class="medium">${when}</p></header><p>${text}</p></div>`).join('\n    ')}
+    ${earlier.map(([place, role, when, text]) => `<div class="job"><header><h3>${branded(place)}</h3><p>${role}</p><p class="medium">${when}</p></header><p>${branded(text)}</p></div>`).join('\n    ')}
   </section>
   <section id="more">
     <h2>More projects</h2>
     <ul>${work.filter(p => !p.featured).map(p => `
-      <li><a href="/work/${p.id}.html"><img style="view-transition-name:${p.id}" src="/media/${p.id}.jpg" alt="" width="1280" height="720" loading="lazy"><h3>${p.name}</h3><p>${p.line}</p><span>Open${icons.next}</span></a></li>`).join('')}
+      <li><a href="/work/${p.id}.html"><img style="view-transition-name:${p.id}" src="/media/${p.id}.jpg" alt="" width="1280" height="720" loading="lazy"><h3>${p.name}<small>${logosIn(p.medium)}</small></h3><p>${p.line}</p><span>Open${icons.next}</span></a></li>`).join('')}
     </ul>
-    <p class="how">${how}</p>
+    <p class="how">${branded(how)}</p>
   </section>
 </main>
 <footer>
@@ -74,10 +75,10 @@ const project = (p, i) => {
 <main>
   <div class="pitch">
     <h1>${p.name}</h1>
-    <p>${p.line}</p>
+    <p>${branded(p.line)}</p>
     <div class="actions">${[p.demo, ['View the code', p.code, 'github']].filter(Boolean).map(([label, href, icon]) => `<a href="${href}">${icons[icon]}${label}</a>`).join('')}</div>
   </div>
-  <div class="show">${clip(p)}<p class="medium">${p.medium}</p><button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div>
+  <div class="show">${clip(p)}<p class="medium">${branded(p.medium)}</p><button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div>
 </main>
 <footer><a href="/work/${next.id}.html">Next: ${next.name}${icons.next}</a></footer>`,
   });

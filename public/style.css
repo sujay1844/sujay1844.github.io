@@ -12,7 +12,11 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em 
 img, video { display: block; width: 100%; height: auto }
 .medium { color: var(--soft) }
 .icon { width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: .45em }
-:is(h2, #more span, .project footer a) > .icon { margin: 0 0 0 .4em }
+.brand { white-space: nowrap }
+.logo { width: 1em; height: 1em; vertical-align: -.13em; margin-right: .3em }
+#more small { display: flex; gap: 10px; margin-top: 8px; font-size: 1rem; color: var(--soft) }
+#more small .logo { margin: 0 }
+:is(h2, #more li span, .project footer a) > .icon { margin: 0 0 0 .4em }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 14px }
 .top a { display: inline-block; padding-block: 10px; text-decoration: none }
@@ -52,7 +56,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 #more img { grid-column: span 2; aspect-ratio: 16 / 9; object-fit: cover }
 #more h3 { grid-column: span 3; font-size: 1.375rem }
 #more li p { grid-column: span 5 }
-#more span { grid-column: span 2; text-align: right; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
+#more li span { grid-column: span 2; text-align: right; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
 #more li a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
 .how { max-width: 62ch; margin-top: 40px }
 
@@ -89,7 +93,7 @@ footer nav a { padding-block: 10px }
   .quick .icon { width: 22px; height: 22px; margin: 0; vertical-align: -.35em }
   .top nav { column-gap: 18px }
   .top [href='#work'] { display: none }
-  #more span { text-align: left }
+  #more li span { text-align: left }
 }
 @media (min-width: 500px) and (max-width: 760px) {
   .piece { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center }
