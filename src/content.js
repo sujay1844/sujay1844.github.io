@@ -176,4 +176,4 @@ export const education = [
   ['PES University', 'B.Tech in Computer Science', '2022 to 2026', 'AI and machine learning, with a CGPA of 8.70. I led the machine learning club’s technical team, and won the IEEE PES Hackathon and the IEEE NITK Capture the Flag.'],
 ];
 
-export const how = 'I’m not shy about using AI. The code is public, commit history included, so you can see how each one came together.';
+export const how = 'I’m not shy about using AI agents to take on things I’d never have had time to try. I still decide what’s worth building and when it’s good enough. The code is public, commit history included.';
