@@ -165,6 +165,7 @@ export const story = {
       <p>They were right about the layout. The next day I shared a version that kept it and fixed how you use it.</p>`],
     ['What shipped', `<ul>
       <li>The ranges became the “previous” and “current” periods, with one click for the previous 28 days or the same dates last year.</li>
+      <li>The lists of campaigns came off the page, and the summary at the top got shorter.</li>
       <li>The numbers for each location are always on the page, not behind a switch.</li>
       <li>A warning shows when the ranges overlap or differ in length.</li>
       <li>Locations missing from either range are listed, and one checkbox leaves them out.</li>
