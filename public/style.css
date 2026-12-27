@@ -1,10 +1,10 @@
 @view-transition { navigation: auto }
 ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1) }
 
-:root { color-scheme: light; --bg: #f7f7f5; --ink: #161616; --soft: #5c5c58; --gap: clamp(16px, 2.4vw, 36px); --edge: max(4vw, 18px) }
+:root { color-scheme: light; --bg: #f7f7f5; --ink: #161616; --soft: #5c5c58; --gap: clamp(16px, 2.4vw, 36px) }
 * { box-sizing: border-box; min-width: 0; margin: 0 }
 html { scroll-behavior: smooth }
-body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 'Schibsted Grotesk', system-ui, sans-serif; padding-inline: var(--edge); -webkit-font-smoothing: antialiased }
+body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 'Schibsted Grotesk', system-ui, sans-serif; padding-inline: max(4%, 18px, (100% - 1760px) / 2); -webkit-font-smoothing: antialiased }
 h1, h2, h3, h4 { font-weight: 500; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance }
 p, li { text-wrap: pretty }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em }
@@ -74,7 +74,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 
 footer { padding-bottom: 48px }
 footer > h2 { margin-bottom: 12px }
-.email { font-size: clamp(1.45rem, 6.2vw, 6rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.2; text-decoration-thickness: .04em; text-underline-offset: .12em }
+.email { display: inline-block; padding-block: 8px; font-size: clamp(1.45rem, 6.2vw, 6rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.2; text-decoration-thickness: .04em; text-underline-offset: .12em }
 footer nav { margin-top: 32px }
 footer nav a { padding-block: 10px }
 
@@ -82,7 +82,7 @@ footer nav a { padding-block: 10px }
 .project .top { position: sticky; top: 0; z-index: 1; background: var(--bg) }
 .hero { padding-block: clamp(16px, 4vh, 48px) clamp(12px, 2vh, 24px) }
 .contents { display: grid; margin-top: 28px }
-.contents a { justify-self: start; padding-block: 8px; text-decoration: none }
+.contents a { justify-self: start; padding: 8px 0 8px 1.6em; text-indent: -1.6em; text-decoration: none }
 .contents a:hover { text-decoration: underline }
 .pitch h1 { font-size: clamp(2.8rem, 4.8vw, 5rem); line-height: .98; letter-spacing: -.045em }
 .pitch p { font-size: 1.25rem; line-height: 1.4; margin-block: 20px 28px }
@@ -91,8 +91,8 @@ footer nav a { padding-block: 10px }
 .actions a:first-child, .actions a:hover { background: var(--ink); color: var(--bg); border-color: var(--ink) }
 .actions a:first-child:hover { background: none; color: var(--ink) }
 .show { display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; align-items: center }
-.show .clip { grid-column: 1 / -1; background: none }
-.note { padding-block: clamp(36px, 4vw, 64px); scroll-margin-top: 40px }
+.show .clip { grid-column: 1 / -1; background: none; object-position: bottom }
+.note { padding-block: clamp(28px, min(4vw, 5svh), 64px); scroll-margin-top: 40px }
 .note + .actions { margin-top: 24px }
 .note h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); letter-spacing: -.025em; margin-bottom: 14px }
 .note p { max-width: 46ch }
@@ -125,10 +125,29 @@ thead th { color: var(--soft) }
   .top [href='#work'] { display: none }
   #more li span { text-align: left }
 }
+@media (min-width: 761px) and (min-height: 481px) { .show .clip { max-height: 58svh } }
 @media (min-width: 761px) and (max-height: 720px) { .label .medium { display: none } }
+@media (min-width: 761px) and (max-height: 620px) { .intro { padding-block: 20px 24px } }
+@media (max-width: 760px) and (max-height: 600px) { .intro { padding-block: 16px 28px; row-gap: 16px } }
+@media (max-height: 480px) { /* phones held sideways */
+  .top { padding-block: 4px }
+  .intro { padding-block: 4px 16px; row-gap: 8px }
+  .intro > * { grid-column: 1 / -1 !important }
+  .intro h1 { font-size: 1.6rem }
+  .intro p { font-size: .9375rem; line-height: 1.4 }
+  .peek { padding-block: 6px; font-size: 1.25rem }
+  .project .top { position: static }
+  .hero { padding-block: 0 8px }
+  .pitch h1 { font-size: 2.2rem }
+  .pitch p { font-size: 1.0625rem; margin-block: 10px 16px }
+  .actions a { padding-block: 9px }
+  .contents { display: none }
+  .show .clip { max-height: 52svh; object-fit: contain }
+}
 @media (min-width: 500px) and (max-width: 760px) {
   .piece { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center }
   .label { padding: 0 }
+  .actions a { flex: none; padding-inline: 24px }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .label .icon { display: inline } }
 @supports (animation-timeline: scroll()) {
