@@ -1,3 +1,5 @@
+import { results, retention } from './screens.js';
+
 const repo = name => `https://github.com/sujay1844/${name}`;
 const shot = (file, width, height, alt, className = '') => `<img class="${className}" src="/media/${file}.webp" alt="${alt}" width="${width}" height="${height}" loading="lazy">`;
 const phones = (width, height, ...files) => `<div class="phones">${files.map(([file, alt]) => shot(file, width, height, alt)).join('')}</div>`;
@@ -7,7 +9,8 @@ const table = (head, ...rows) => `<table><thead><tr>${head.map(h => h ? `<th sco
 export const me = {
   name: 'Sujay R',
   headline: 'I build products end to end, and take ordinary things apart to see how they work.',
-  about: 'I’m a software engineer in Bengaluru. At Loop AI, I was one of two engineers behind a marketing product that launched 100,000+ campaigns for restaurants this year. I’m looking for my next team.',
+  about: 'I’m a software engineer in Bengaluru. At Loop AI, I was one of two engineers behind a marketing product that launched 100,000+ campaigns for restaurants in 2026. I’m looking for my next team.',
+  read: ['How 40+ customer calls shaped a redesign', '/loop-redesign.html'],
   email: 'sujay1844@gmail.com',
   github: 'https://github.com/sujay1844',
   linkedin: 'https://www.linkedin.com/in/sujay1844/',
@@ -161,14 +164,17 @@ export const story = {
     ['What I changed my mind about', `<p>My first design replaced the side-by-side numbers with cards, a chart and a written summary. A stakeholder told me the old layout was one of the cleanest views in the product, and asked whether the real problem was speed.</p>
       <p>They were right about the layout. The next day I shared a version that kept it and fixed how you use it.</p>`],
     ['What shipped', `<ul>
-      <li>The ranges became “before” and “current”, with one click for the previous 28 days or the same dates last year.</li>
+      <li>The ranges became the “previous” and “current” periods, with one click for the previous 28 days or the same dates last year.</li>
+      <li>The lists of campaigns came off the page, and the summary at the top got shorter.</li>
       <li>The numbers for each location are always on the page, not behind a switch.</li>
       <li>A warning shows when the ranges overlap or differ in length.</li>
       <li>Locations missing from either range are listed, and one checkbox leaves them out.</li>
-      <li>Load time went from about 10 seconds to 4.</li>
-      </ul>`],
-    ['What I got wrong', `<p>I also dropped the organic sales figure. On launch day, a colleague came out of a demo asking where it went. The fix was merged 18 minutes later.</p>
+      </ul>`, results],
+    ['How it got faster', `<p>Load time went from about 10 seconds to 2.5. No single fix did it. I removed redundant API calls and combined others, moved queries from BigQuery to ClickHouse, and optimized the Postgres reads and the React hooks.</p>`],
+    ['What I got wrong', `<p>I dropped the organic sales figure. On launch day, a colleague came out of a demo asking where it went. The fix was merged 18 minutes later.</p>
       <p>Usage data had shown me what people clicked, not which numbers they relied on. Now I’d ask the people who present a page before removing anything from it.</p>`],
+    ['The next page', `<p>Customer retention had a different problem. It shows how many customers come back for a second or third order. The chart ran from 0 to 100%, so everything after the first order sat flat along the bottom, and nothing said whether a number was good.</p>
+      <p>The new page starts with that answer. It compares a brand with its previous period and with the industry, and shows which locations are weak. The chart skips from 20% to 100%, so the small numbers are easy to read.</p>`, retention],
   ],
 };
 
