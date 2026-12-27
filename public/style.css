@@ -13,7 +13,7 @@ img, video { display: block; width: 100%; height: auto }
 .medium { color: var(--soft) }
 .icon { width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: .45em }
 .brand { white-space: nowrap }
-.logo { width: 1em; height: 1em; vertical-align: -.13em; margin-right: .3em }
+.logo { width: 1em; height: 1em; vertical-align: -.13em; margin-right: .4em }
 #more small { display: flex; gap: 10px; margin-top: 8px; font-size: 1rem; color: var(--soft) }
 #more small .logo { margin: 0 }
 :is(h2, .read, #more li span, .project footer a + a) > .icon, .step span + .icon { margin: 0 0 0 .4em }

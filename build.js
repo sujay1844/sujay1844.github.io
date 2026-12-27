@@ -24,9 +24,11 @@ ${body}
 
 const clip = p => `<video class="clip" style="view-transition-name:${p.id}" src="/media/${p.id}.mp4" poster="/media/${p.id}.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="${p.alt}"></video>`;
 
+const medium = p => `<p class="medium"><span class="brand">${logosIn(`${p.line} ${p.medium}`)}</span>${p.medium}</p>`;
+
 const job = ([place, role, when, details]) => `<div class="job"><header><h3>${branded(place)}</h3><p>${role}</p><p class="medium">${when}</p></header>${Array.isArray(details)
-  ? `<ul class="points">${details.map(([title, text, href]) => `<li><h4>${title}</h4><p>${branded(text)}</p>${href ? `<a class="read" href="${href}">Read the story${icons.next}</a>` : ''}</li>`).join('')}</ul>`
-  : `<p>${branded(details)}</p>`}</div>`;
+  ? `<ul class="points">${details.map(([title, text, href]) => `<li><h4>${title}</h4><p>${text}</p>${href ? `<a class="read" href="${href}">Read the story${icons.next}</a>` : ''}</li>`).join('')}</ul>`
+  : `<p>${details}</p>`}</div>`;
 
 const contact = `<footer>
   <h2>Get in touch</h2>
@@ -47,7 +49,7 @@ const home = page({
     <div class="wall">${work.filter(p => p.featured).map(p => `
       <a class="piece" href="/work/${p.id}.html">
         ${clip(p)}
-        <div class="label"><h2>${p.name}${icons.play}</h2><p>${branded(p.line)}</p><p class="medium">${branded(p.medium)}</p></div>
+        <div class="label"><h2>${p.name}${icons.play}</h2><p>${p.line}</p>${medium(p)}</div>
       </a>`).join('')}
     </div>
   </section>
@@ -62,7 +64,7 @@ const home = page({
     <ul>${work.filter(p => !p.featured).map(p => `
       <li><a href="/work/${p.id}.html"><img style="view-transition-name:${p.id}" src="/media/${p.id}.jpg" alt="" width="1280" height="720" loading="lazy"><h3>${p.name}<small>${logosIn(p.medium)}</small></h3><p>${p.line}</p><span>Open${icons.next}</span></a></li>`).join('')}
     </ul>
-    <p class="how">${branded(how)}</p>
+    <p class="how">${how}</p>
   </section>
 </main>
 ${contact}`,
@@ -82,11 +84,11 @@ const project = (p, i) => {
   <div class="hero">
     <div class="pitch">
       <h1>${p.name}</h1>
-      <p>${branded(p.line)}</p>
+      <p>${p.line}</p>
       <div class="actions">${[p.demo, ['View the code', p.code, 'github']].filter(Boolean).map(([label, href, icon]) => `<a href="${href}">${icons[icon]}${label}</a>`).join('')}</div>
       <nav class="contents" aria-label="On this page">${p.notes.map(([title]) => `<a href="#${slug(title)}">${icons.down}${title}</a>`).join('')}</nav>
     </div>
-    <div class="show">${clip(p)}<p class="medium">${branded(p.medium)}</p><button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div>
+    <div class="show">${clip(p)}${medium(p)}<button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div>
   </div>
   ${p.notes.map(([title, text, exhibit]) => `<section class="note" id="${slug(title)}"><div><h2>${title}</h2><p>${text}</p></div>${exhibit}</section>`).join('\n  ')}
   <div class="actions">${p.writeup ? `<a href="${p.writeup}">Read how it works</a>` : `<a href="${p.code}#readme">Read more on GitHub</a>`}</div>

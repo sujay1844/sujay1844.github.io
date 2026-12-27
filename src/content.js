@@ -18,7 +18,7 @@ export const work = [
   {
     id: 'afterimage', name: 'Afterimage', featured: true,
     line: 'Find where a visitor got stuck, replay it, and turn it into a Playwright test.',
-    medium: 'TypeScript, SQLite and a 7.8 KB recorder',
+    medium: 'TypeScript, SQLite and a 7.8\u00a0KB recorder',
     alt: 'A customer presses Pay now in a coffee shop’s checkout and nothing happens. Afterimage then replays the visit and shows the error.',
     colors: { bg: '#12201c', ink: '#f1f8f3', soft: '#74d6ae' },
     code: repo('afterimage'),
