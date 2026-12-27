@@ -1,5 +1,5 @@
 const repo = name => `https://github.com/sujay1844/${name}`;
-const shot = (file, width, height, alt) => `<img src="/media/${file}.webp" alt="${alt}" width="${width}" height="${height}" loading="lazy">`;
+const shot = (file, width, height, alt, className = '') => `<img class="${className}" src="/media/${file}.webp" alt="${alt}" width="${width}" height="${height}" loading="lazy">`;
 const phones = (width, height, ...files) => `<div class="phones">${files.map(([file, alt]) => shot(file, width, height, alt)).join('')}</div>`;
 const code = text => `<pre tabindex="0"><code>${text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</code></pre>`;
 const table = (head, ...rows) => `<table><thead><tr>${head.map(h => h ? `<th scope="col">${h}</th>` : '<td></td>').join('')}</tr></thead><tbody>${rows.map(([first, ...rest]) => `<tr><th scope="row">${first}</th>${rest.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`.replace(/(\d) (ms|KB)/g, '$1&nbsp;$2');
@@ -18,7 +18,7 @@ export const work = [
   {
     id: 'afterimage', name: 'Afterimage', featured: true,
     line: 'Find where a visitor got stuck, replay it, and turn it into a Playwright test.',
-    medium: 'TypeScript, SQLite and a 7.8 KB recorder',
+    medium: 'TypeScript, SQLite and a 7.8\u00a0KB recorder',
     alt: 'A customer presses Pay now in a coffee shop’s checkout and nothing happens. Afterimage then replays the visit and shows the error.',
     colors: { bg: '#12201c', ink: '#f1f8f3', soft: '#74d6ae' },
     code: repo('afterimage'),
@@ -60,7 +60,7 @@ END LOOP;`)],
     demo: ['Try it live', 'https://one-click-neon.vercel.app', 'out'], code: repo('one-click'),
     notes: [
       ['Pull the plug', 'The order goes into a working write-ahead log with checksums. Cut the power at any moment, and it recovers whatever had reached the drive.', shot('one-click-power-cut', 1440, 900, 'The order as bytes in memory and on a drive, above a button that says Pull the plug.')],
-      ['Your choices carry through', 'Metal bounces inside a mouse switch before it settles. Set the filter too low and one press counts as several, which can sell you two lamps by the last scene.', shot('one-click-switch', 1440, 900, 'A metal contact bouncing inside a mouse switch, with its voltage drawn below.')],
+      ['Your choices carry through', 'Metal bounces inside a mouse switch before it settles. Set the filter too low and one press counts as several, which can sell you two lamps by the last scene.', shot('one-click-switch', 1440, 900, 'A metal contact bouncing inside a mouse switch, with its voltage drawn below.', 'edge')],
       ['What’s real and what isn’t', 'The encryption is real, so changing one bit means the order won’t open. But nothing leaves your machine, and the timings are a model built on published measurements. Where I couldn’t find one, the page says it’s an assumption.', shot('one-click-ocean', 1440, 900, 'A map with the order part of the way along a cable from Bangalore to Singapore.')],
     ],
   },
@@ -89,7 +89,7 @@ END LOOP;`)],
     ],
   },
   {
-    id: 'palimpsest', name: 'Palimpsest',
+    id: 'palimpsest', name: 'Palimpsest', unlisted: true,
     line: 'A planet grown from one word, with 6,000 years of history you can question.',
     medium: 'TypeScript and three.js, with no image, model or data files',
     alt: 'A planet seen from space. The camera flies down through the clouds to a walled city on a river.',
@@ -102,7 +102,7 @@ END LOOP;`)],
     ],
   },
   {
-    id: 'doodle-derby', name: 'Doodle Derby',
+    id: 'doodle-derby', name: 'Doodle Derby', unlisted: true,
     line: 'Draw a creature, watch it learn to walk, then race it.',
     medium: 'JavaScript, with no libraries',
     alt: 'Someone draws a purple creature. It falls over, learns to walk, then wins a hurdles race.',
@@ -176,4 +176,4 @@ export const education = [
   ['PES University', 'B.Tech in Computer Science', '2022 to 2026', 'AI and machine learning, with a CGPA of 8.70. I led the machine learning club’s technical team, and won the IEEE PES Hackathon and the IEEE NITK Capture the Flag.'],
 ];
 
-export const how = 'Most of these side projects were built with Claude Code over Christmas 2026. The code is public, commit history included, so you can see how each one came together.';
+export const how = 'I’m not shy about using AI agents to take on things I’d never have had time to try. I still decide what’s worth building and when it’s good enough. The code is public, commit history included.';

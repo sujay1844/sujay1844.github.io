@@ -22,11 +22,20 @@ ${body}
 </body>
 </html>`;
 
+const listed = work.filter(p => !p.unlisted); // the rest keep their pages, but nothing links to them
 const clip = p => `<video class="clip" style="view-transition-name:${p.id}" src="/media/${p.id}.mp4" poster="/media/${p.id}.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="${p.alt}"></video>`;
 
+const medium = p => `<p class="medium"><span class="brand">${logosIn(`${p.line} ${p.medium}`)}</span>${p.medium}</p>`;
+
+const piece = (p, h) => `
+      <a class="piece" href="/work/${p.id}.html">
+        ${clip(p)}
+        <div class="label"><${h}>${p.name}${icons.play}</${h}><p>${p.line}</p>${medium(p)}</div>
+      </a>`;
+
 const job = ([place, role, when, details]) => `<div class="job"><header><h3>${branded(place)}</h3><p>${role}</p><p class="medium">${when}</p></header>${Array.isArray(details)
-  ? `<ul class="points">${details.map(([title, text, href]) => `<li><h4>${title}</h4><p>${branded(text)}</p>${href ? `<a class="read" href="${href}">Read the story${icons.next}</a>` : ''}</li>`).join('')}</ul>`
-  : `<p>${branded(details)}</p>`}</div>`;
+  ? `<ul class="points">${details.map(([title, text, href]) => `<li><h4>${title}</h4><p>${text}</p>${href ? `<a class="read" href="${href}">Read the story${icons.next}</a>` : ''}</li>`).join('')}</ul>`
+  : `<p>${details}</p>`}</div>`;
 
 const contact = `<footer>
   <h2>Get in touch</h2>
@@ -39,16 +48,12 @@ const home = page({
   description: me.headline,
   body: `<header class="top">
   <a class="name" href="/">${me.name}</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a class="quick" href="${me.resume}">${icons.resume}<span>Resume</span></a><a class="quick" href="${me.github}">${icons.github}<span>GitHub</span></a><a class="quick" href="mailto:${me.email}">${icons.email}<span>Email</span></a></nav>
+  <nav aria-label="Main"><a class="quick" href="${me.resume}">${icons.resume}<span>Resume</span></a><a class="quick" href="${me.github}">${icons.github}<span>GitHub</span></a><a class="quick" href="mailto:${me.email}">${icons.email}<span>Email</span></a></nav>
 </header>
 <main>
   <section class="intro"><h1>${me.headline}</h1><p>${me.about}</p></section>
   <section id="work" aria-label="Selected work">
-    <div class="wall">${work.filter(p => p.featured).map(p => `
-      <a class="piece" href="/work/${p.id}.html">
-        ${clip(p)}
-        <div class="label"><h2>${p.name}${icons.play}</h2><p>${branded(p.line)}</p><p class="medium">${branded(p.medium)}</p></div>
-      </a>`).join('')}
+    <div class="wall">${listed.filter(p => p.featured).map(p => piece(p, 'h2')).join('')}
     </div>
   </section>
   <h2 class="peek" id="experience-title"><a href="#experience">Experience${icons.down}</a></h2>
@@ -57,12 +62,11 @@ const home = page({
     <h2>Education</h2>
     ${education.map(job).join('\n    ')}
   </section>
-  <section id="more">
-    <h2>More projects</h2>
-    <ul>${work.filter(p => !p.featured).map(p => `
-      <li><a href="/work/${p.id}.html"><img style="view-transition-name:${p.id}" src="/media/${p.id}.jpg" alt="" width="1280" height="720" loading="lazy"><h3>${p.name}<small>${logosIn(p.medium)}</small></h3><p>${p.line}</p><span>Open${icons.next}</span></a></li>`).join('')}
-    </ul>
-    <p class="how">${branded(how)}</p>
+  <section id="more" aria-labelledby="more-title">
+    <div class="head"><h2 id="more-title">More experiments</h2><div class="arrows" hidden><button type="button" aria-label="Back">${icons.back}</button><button type="button" aria-label="Forward">${icons.next}</button></div></div>
+    <div class="carousel">${listed.filter(p => !p.featured).map(p => piece(p, 'h3')).join('')}
+    </div>
+    <p class="how medium">${how}</p>
   </section>
 </main>
 ${contact}`,
@@ -70,8 +74,8 @@ ${contact}`,
 
 const slug = title => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-const project = (p, i) => {
-  const previous = work.at(i - 1), next = work[(i + 1) % work.length];
+const project = p => {
+  const i = listed.indexOf(p), previous = listed.at(i - 1), next = listed[(i + 1) % listed.length];
   return page({
     title: `${p.name}, by ${me.name}`,
     description: p.line,
@@ -82,11 +86,11 @@ const project = (p, i) => {
   <div class="hero">
     <div class="pitch">
       <h1>${p.name}</h1>
-      <p>${branded(p.line)}</p>
+      <p>${p.line}</p>
       <div class="actions">${[p.demo, ['View the code', p.code, 'github']].filter(Boolean).map(([label, href, icon]) => `<a href="${href}">${icons[icon]}${label}</a>`).join('')}</div>
       <nav class="contents" aria-label="On this page">${p.notes.map(([title]) => `<a href="#${slug(title)}">${icons.down}${title}</a>`).join('')}</nav>
     </div>
-    <div class="show">${clip(p)}<p class="medium">${branded(p.medium)}</p><button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div>
+    <div class="show">${clip(p)}${medium(p)}<button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div>
   </div>
   ${p.notes.map(([title, text, exhibit]) => `<section class="note" id="${slug(title)}"><div><h2>${title}</h2><p>${text}</p></div>${exhibit}</section>`).join('\n  ')}
   <div class="actions">${p.writeup ? `<a href="${p.writeup}">Read how it works</a>` : `<a href="${p.code}#readme">Read more on GitHub</a>`}</div>
@@ -112,4 +116,4 @@ cpSync(new URL('public/', import.meta.url), out, { recursive: true });
 mkdirSync(new URL('work/', out));
 writeFileSync(new URL('index.html', out), home);
 writeFileSync(new URL('loop-redesign.html', out), redesign);
-work.forEach((p, i) => writeFileSync(new URL(`work/${p.id}.html`, out), project(p, i)));
+work.forEach(p => writeFileSync(new URL(`work/${p.id}.html`, out), project(p)));
