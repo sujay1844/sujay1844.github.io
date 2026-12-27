@@ -24,14 +24,14 @@ img, video { display: block; width: 100%; height: auto }
 .name { font-weight: 600 }
 nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 
-.intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--gap); align-items: end; padding-block: clamp(24px, 4svh, 72px) clamp(56px, min(7vw, 12svh), 120px) }
-.intro h1 { grid-column: 1 / 9; font-size: clamp(2.2rem, min(4vw, 7.2svh), 4.2rem); line-height: 1.02; letter-spacing: -.035em }
+.intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--gap); align-items: end; padding-block: clamp(36px, 7svh, 96px) clamp(36px, 6.5svh, 80px) }
+.intro h1 { grid-column: 1 / 9; font-size: clamp(2.2rem, min(4vw, 7.2svh), 4.2rem); line-height: 1.02; letter-spacing: -.035em; margin-left: -.03em }
 .intro p { grid-column: 9 / -1 }
 
 .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--gap) }
 .piece { text-decoration: none }
 .clip { aspect-ratio: 16 / 9; object-fit: cover; background: #ddd }
-.piece .clip { max-height: max(24svh, 150px); object-position: bottom }
+.piece .clip { max-height: max(26svh, 150px); object-position: bottom }
 .label { display: grid; gap: 4px; padding-top: 16px }
 .label h2 { font-size: 1.375rem }
 .label .icon { display: none; width: .6em; height: .6em; vertical-align: .06em; color: var(--soft) }
