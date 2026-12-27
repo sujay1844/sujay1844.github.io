@@ -24,7 +24,7 @@ img, video { display: block; width: 100%; height: auto }
 .name { font-weight: 600 }
 nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 
-.intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--gap); align-items: end; padding-block: clamp(28px, 6vh, 104px) clamp(32px, 3.4vw, 56px) }
+.intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--gap); align-items: end; padding-block: clamp(28px, 6vh, 104px) clamp(56px, 7vw, 120px) }
 .intro h1 { grid-column: 1 / 9; font-size: clamp(2.2rem, 4vw, 4.2rem); line-height: 1.02; letter-spacing: -.035em }
 .intro p { grid-column: 9 / -1 }
 
@@ -71,8 +71,8 @@ footer > h2 { margin-bottom: 12px }
 footer nav { margin-top: 32px }
 footer nav a { padding-block: 10px }
 
-.project { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh }
-.project main { display: grid; grid-template-columns: 5fr 8fr; gap: 32px clamp(32px, 4.5vw, 72px); align-items: center; padding-block: 24px }
+.hero, .note { display: grid; grid-template-columns: 5fr 8fr; gap: 32px clamp(32px, 4.5vw, 72px); align-items: center }
+.hero { min-height: calc(100svh - 160px); padding-block: 24px }
 .pitch h1 { font-size: clamp(2.8rem, 4.8vw, 5rem); line-height: .98; letter-spacing: -.045em }
 .pitch p { font-size: 1.25rem; line-height: 1.4; margin-block: 20px 28px }
 .actions { display: flex; flex-wrap: wrap; gap: 12px }
@@ -81,12 +81,24 @@ footer nav a { padding-block: 10px }
 .actions a:first-child:hover { background: none; color: var(--ink) }
 .show { display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; align-items: center }
 .show .clip { grid-column: 1 / -1; background: none }
-.project footer { margin: 0; padding-block: 20px 32px; font-size: 1.125rem; text-align: right }
+.note { padding-block: clamp(36px, 4.5vw, 72px) }
+.note h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); letter-spacing: -.025em; margin-bottom: 14px }
+.note p { max-width: 46ch }
+.phones { display: flex; justify-content: center; gap: clamp(12px, 3vw, 48px) }
+.phones img { flex: 0 1 230px }
+pre { overflow-x: auto; font: .9375rem/1.6 ui-monospace, Menlo, monospace }
+table { width: 100%; border-collapse: collapse }
+tr { border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent) }
+th, td { padding: 12px 16px 12px 0; font-weight: 400; text-align: left; vertical-align: top }
+thead th { color: var(--soft) }
+.project footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; margin-top: clamp(32px, 5vw, 80px); padding-block: 20px 32px; font-size: 1.125rem }
 .project footer a { display: inline-block; padding-block: 8px }
 
 @media (max-width: 760px) {
   .wall { grid-template-columns: 1fr }
-  .project main { grid-template-columns: 1fr; align-content: start }
+  .hero, .note { grid-template-columns: 1fr; gap: 24px }
+  .hero { min-height: 0; padding-bottom: 40px }
+  pre { font-size: .8125rem }
   .actions a { flex: 1 0 auto; min-width: max-content; font-size: 1rem; padding-inline: 12px; text-align: center }
   .intro > *, .job > *, .job > :last-child { grid-column: 1 / -1 !important }
   .points { grid-template-columns: 1fr; gap: 26px }

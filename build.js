@@ -77,14 +77,17 @@ const project = (p, i) => {
     style: Object.entries(p.colors).map(([k, v]) => `--${k}:${v}`).join(';'),
     body: `<header class="top"><a class="name" href="/">${me.name}</a><nav aria-label="Main"><a href="/#work">${icons.back}All projects</a></nav></header>
 <main>
-  <div class="pitch">
-    <h1>${p.name}</h1>
-    <p>${branded(p.line)}</p>
-    <div class="actions">${[p.demo, ['View the code', p.code, 'github']].filter(Boolean).map(([label, href, icon]) => `<a href="${href}">${icons[icon]}${label}</a>`).join('')}</div>
+  <div class="hero">
+    <div class="pitch">
+      <h1>${p.name}</h1>
+      <p>${branded(p.line)}</p>
+      <div class="actions">${[p.demo, ['View the code', p.code, 'github']].filter(Boolean).map(([label, href, icon]) => `<a href="${href}">${icons[icon]}${label}</a>`).join('')}</div>
+    </div>
+    <div class="show">${clip(p)}<p class="medium">${branded(p.medium)}</p><button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div>
   </div>
-  <div class="show">${clip(p)}<p class="medium">${branded(p.medium)}</p><button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div>
+  ${p.notes.map(([title, text, exhibit]) => `<section class="note"><div><h2>${title}</h2><p>${text}</p></div>${exhibit}</section>`).join('\n  ')}
 </main>
-<footer><a href="/work/${next.id}.html">Next: ${next.name}${icons.next}</a></footer>`,
+<footer>${p.writeup ? `<a href="${p.writeup}">Read how it works</a>` : `<a href="${p.code}#readme">Read more on GitHub</a>`}<a href="/work/${next.id}.html">Next: ${next.name}${icons.next}</a></footer>`,
   });
 };
 
