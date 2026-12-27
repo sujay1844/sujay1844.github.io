@@ -51,8 +51,8 @@ const home = page({
       </a>`).join('')}
     </div>
   </section>
-  <section id="experience">
-    <h2>Experience</h2>
+  <h2 class="peek" id="experience-title"><a href="#experience">Experience${icons.down}</a></h2>
+  <section id="experience" aria-labelledby="experience-title">
     ${experience.map(job).join('\n    ')}
     <h2>Education</h2>
     ${education.map(job).join('\n    ')}
