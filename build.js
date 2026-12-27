@@ -51,7 +51,7 @@ const home = page({
   <nav aria-label="Main"><a class="quick" href="${me.resume}">${icons.resume}<span>Resume</span></a><a class="quick" href="${me.github}">${icons.github}<span>GitHub</span></a><a class="quick" href="mailto:${me.email}">${icons.email}<span>Email</span></a></nav>
 </header>
 <main>
-  <section class="intro"><h1>${me.headline}</h1><p>${me.about}</p></section>
+  <section class="intro"><h1>${me.headline}</h1><div><p>${me.about}</p><a class="read" href="${me.read[1]}">${me.read[0].replace(/\S+$/, last => `<span class="brand">${last}${icons.next}</span>`)}</a></div></section>
   <section id="work" aria-label="Selected work">
     <div class="wall">${listed.filter(p => p.featured).map(p => piece(p, 'h2')).join('')}
     </div>
@@ -105,7 +105,7 @@ const redesign = page({
   body: `<header class="top"><a class="name" href="/">${me.name}</a><nav aria-label="Main"><a href="/#experience">${icons.back}Experience</a></nav></header>
 <main>
   <section class="intro"><h1>${story.title}</h1><p>${story.line}</p></section>
-  ${story.parts.map(([title, text]) => `<section class="job story"><h2>${title}</h2><div>${text}</div></section>`).join('\n  ')}
+  ${story.parts.map(([title, text, exhibit = '']) => `<section class="job story"><h2>${title}</h2><div>${text}</div>${exhibit}</section>`).join('\n  ')}
 </main>
 ${contact}`,
 });
