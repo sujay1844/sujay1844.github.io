@@ -1,5 +1,5 @@
 const repo = name => `https://github.com/sujay1844/${name}`;
-const shot = (file, width, height, alt) => `<img src="/media/${file}.webp" alt="${alt}" width="${width}" height="${height}" loading="lazy">`;
+const shot = (file, width, height, alt, className = '') => `<img class="${className}" src="/media/${file}.webp" alt="${alt}" width="${width}" height="${height}" loading="lazy">`;
 const phones = (width, height, ...files) => `<div class="phones">${files.map(([file, alt]) => shot(file, width, height, alt)).join('')}</div>`;
 const code = text => `<pre tabindex="0"><code>${text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</code></pre>`;
 const table = (head, ...rows) => `<table><thead><tr>${head.map(h => h ? `<th scope="col">${h}</th>` : '<td></td>').join('')}</tr></thead><tbody>${rows.map(([first, ...rest]) => `<tr><th scope="row">${first}</th>${rest.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`.replace(/(\d) (ms|KB)/g, '$1&nbsp;$2');
@@ -60,7 +60,7 @@ END LOOP;`)],
     demo: ['Try it live', 'https://one-click-neon.vercel.app', 'out'], code: repo('one-click'),
     notes: [
       ['Pull the plug', 'The order goes into a working write-ahead log with checksums. Cut the power at any moment, and it recovers whatever had reached the drive.', shot('one-click-power-cut', 1440, 900, 'The order as bytes in memory and on a drive, above a button that says Pull the plug.')],
-      ['Your choices carry through', 'Metal bounces inside a mouse switch before it settles. Set the filter too low and one press counts as several, which can sell you two lamps by the last scene.', shot('one-click-switch', 1440, 900, 'A metal contact bouncing inside a mouse switch, with its voltage drawn below.')],
+      ['Your choices carry through', 'Metal bounces inside a mouse switch before it settles. Set the filter too low and one press counts as several, which can sell you two lamps by the last scene.', shot('one-click-switch', 1440, 900, 'A metal contact bouncing inside a mouse switch, with its voltage drawn below.', 'edge')],
       ['What’s real and what isn’t', 'The encryption is real, so changing one bit means the order won’t open. But nothing leaves your machine, and the timings are a model built on published measurements. Where I couldn’t find one, the page says it’s an assumption.', shot('one-click-ocean', 1440, 900, 'A map with the order part of the way along a cable from Bangalore to Singapore.')],
     ],
   },

@@ -29,6 +29,8 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--gap) }
 .piece { text-decoration: none }
 .clip { aspect-ratio: 16 / 9; object-fit: cover; background: #ddd }
+/* For pictures as light as the page. Project pages let theirs blend in */
+.piece .clip, .edge { outline: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); outline-offset: -1px }
 .wall .clip { max-height: max(26svh, 150px); object-position: bottom }
 .label { display: grid; gap: 4px; padding-top: 16px }
 .label :is(h2, h3) { font-size: 1.375rem }
