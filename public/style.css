@@ -16,7 +16,7 @@ img, video { display: block; width: 100%; height: auto }
 .logo { width: 1em; height: 1em; vertical-align: -.13em; margin-right: .3em }
 #more small { display: flex; gap: 10px; margin-top: 8px; font-size: 1rem; color: var(--soft) }
 #more small .logo { margin: 0 }
-:is(h2, .read, #more li span, .project footer a) > .icon { margin: 0 0 0 .4em }
+:is(h2, .read, #more li span, .project footer a + a) > .icon, .step span + .icon { margin: 0 0 0 .4em }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 14px }
 .top a { display: inline-block; padding-block: 10px; text-decoration: none }
@@ -72,7 +72,11 @@ footer nav { margin-top: 32px }
 footer nav a { padding-block: 10px }
 
 .hero, .note { display: grid; grid-template-columns: 5fr 8fr; gap: 32px clamp(32px, 4.5vw, 72px); align-items: center }
-.hero { min-height: calc(100svh - 160px); padding-block: 24px }
+.project .top { position: sticky; top: 0; z-index: 1; background: var(--bg) }
+.hero { padding-block: clamp(16px, 4vh, 48px) clamp(12px, 2vh, 24px) }
+.contents { display: grid; margin-top: 28px }
+.contents a { justify-self: start; padding-block: 8px; text-decoration: none }
+.contents a:hover { text-decoration: underline }
 .pitch h1 { font-size: clamp(2.8rem, 4.8vw, 5rem); line-height: .98; letter-spacing: -.045em }
 .pitch p { font-size: 1.25rem; line-height: 1.4; margin-block: 20px 28px }
 .actions { display: flex; flex-wrap: wrap; gap: 12px }
@@ -81,7 +85,8 @@ footer nav a { padding-block: 10px }
 .actions a:first-child:hover { background: none; color: var(--ink) }
 .show { display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; align-items: center }
 .show .clip { grid-column: 1 / -1; background: none }
-.note { padding-block: clamp(36px, 4.5vw, 72px) }
+.note { padding-block: clamp(36px, 4vw, 64px); scroll-margin-top: 40px }
+.note + .actions { margin-top: 24px }
 .note h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); letter-spacing: -.025em; margin-bottom: 14px }
 .note p { max-width: 46ch }
 .phones { display: flex; justify-content: center; gap: clamp(12px, 3vw, 48px) }
@@ -97,7 +102,8 @@ thead th { color: var(--soft) }
 @media (max-width: 760px) {
   .wall { grid-template-columns: 1fr }
   .hero, .note { grid-template-columns: 1fr; gap: 24px }
-  .hero { min-height: 0; padding-bottom: 40px }
+  .hero { padding-bottom: 40px }
+  .contents { display: none }
   pre { font-size: .8125rem }
   .actions a { flex: 1 0 auto; min-width: max-content; font-size: 1rem; padding-inline: 12px; text-align: center }
   .intro > *, .job > *, .job > :last-child { grid-column: 1 / -1 !important }
@@ -105,9 +111,9 @@ thead th { color: var(--soft) }
   #more li a { grid-template-columns: 112px 1fr; gap: 2px 16px; align-items: start }
   #more li a > * { grid-column: 2 }
   #more li a > img { grid-column: 1; grid-row: 1 / 4 }
-  .quick { position: relative }
-  .quick span { position: absolute; right: 0; clip-path: inset(50%); white-space: nowrap }
-  .quick .icon { width: 22px; height: 22px; margin: 0; vertical-align: -.35em }
+  .quick, .step { position: relative }
+  :is(.quick, .step) span { position: absolute; right: 0; clip-path: inset(50%); white-space: nowrap }
+  :is(.quick, .step) .icon { width: 22px; height: 22px; margin: 0; vertical-align: -.35em }
   .top nav { column-gap: 18px }
   .top [href='#work'] { display: none }
   #more li span { text-align: left }

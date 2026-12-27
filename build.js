@@ -68,26 +68,30 @@ const home = page({
 ${contact}`,
 });
 
+const slug = title => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
 const project = (p, i) => {
-  const next = work[(i + 1) % work.length];
+  const previous = work.at(i - 1), next = work[(i + 1) % work.length];
   return page({
     title: `${p.name}, by ${me.name}`,
     description: p.line,
     className: 'project',
     style: Object.entries(p.colors).map(([k, v]) => `--${k}:${v}`).join(';'),
-    body: `<header class="top"><a class="name" href="/">${me.name}</a><nav aria-label="Main"><a href="/#work">${icons.back}All projects</a></nav></header>
+    body: `<header class="top"><a class="name" href="/">${me.name}</a><nav aria-label="Projects"><a href="/#work">All projects</a><a class="step" href="/work/${previous.id}.html">${icons.back}<span>${previous.name}</span></a><a class="step" href="/work/${next.id}.html"><span>${next.name}</span>${icons.next}</a></nav></header>
 <main>
   <div class="hero">
     <div class="pitch">
       <h1>${p.name}</h1>
       <p>${branded(p.line)}</p>
       <div class="actions">${[p.demo, ['View the code', p.code, 'github']].filter(Boolean).map(([label, href, icon]) => `<a href="${href}">${icons[icon]}${label}</a>`).join('')}</div>
+      <nav class="contents" aria-label="On this page">${p.notes.map(([title]) => `<a href="#${slug(title)}">${icons.down}${title}</a>`).join('')}</nav>
     </div>
     <div class="show">${clip(p)}<p class="medium">${branded(p.medium)}</p><button class="toggle" type="button" hidden>${icons.play}${icons.pause}<span></span></button></div>
   </div>
-  ${p.notes.map(([title, text, exhibit]) => `<section class="note"><div><h2>${title}</h2><p>${text}</p></div>${exhibit}</section>`).join('\n  ')}
+  ${p.notes.map(([title, text, exhibit]) => `<section class="note" id="${slug(title)}"><div><h2>${title}</h2><p>${text}</p></div>${exhibit}</section>`).join('\n  ')}
+  <div class="actions">${p.writeup ? `<a href="${p.writeup}">Read how it works</a>` : `<a href="${p.code}#readme">Read more on GitHub</a>`}</div>
 </main>
-<footer>${p.writeup ? `<a href="${p.writeup}">Read how it works</a>` : `<a href="${p.code}#readme">Read more on GitHub</a>`}<a href="/work/${next.id}.html">Next: ${next.name}${icons.next}</a></footer>`,
+<footer><a href="/work/${previous.id}.html">${icons.back}Previous: ${previous.name}</a><a href="/work/${next.id}.html">Next: ${next.name}${icons.next}</a></footer>`,
   });
 };
 

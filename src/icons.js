@@ -6,6 +6,7 @@ export const icons = {
   email: line('M4 5.5h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1zM3.5 7l8.5 6 8.5-6'),
   next: line('M5 12h14M13 6l6 6-6 6'),
   back: line('M19 12H5M11 6l-6 6 6 6'),
+  down: line('M12 5v14M6 13l6 6 6-6'),
   out: line('M7 17 17 7M8.5 7H17v8.5'),
   download: line('M12 4v11M7 10.5l5 5 5-5M5 20h14'),
   play: solid('M4.5 2.6v10.8a.6.6 0 0 0 .92.5l8.4-5.4a.6.6 0 0 0 0-1l-8.4-5.4a.6.6 0 0 0-.92.5Z'),
