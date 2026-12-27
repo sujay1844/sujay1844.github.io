@@ -18,3 +18,20 @@ if (!still) for (const piece of document.querySelectorAll('.piece')) {
   piece.onmouseenter = piece.onfocus = () => clip.play().catch(() => {});
   piece.onmouseleave = piece.onblur = () => clip.load(); // back to the still
 }
+
+const carousel = document.querySelector('.carousel');
+
+if (carousel) {
+  const arrows = document.querySelector('.arrows'), [back, forward] = arrows.children;
+  const update = () => {
+    const end = carousel.scrollWidth - carousel.clientWidth;
+    arrows.hidden = end < 2;
+    back.disabled = carousel.scrollLeft < 2;
+    forward.disabled = carousel.scrollLeft > end - 2;
+  };
+  const move = cards => carousel.scrollBy({ left: cards * (carousel.children[1].offsetLeft - carousel.children[0].offsetLeft) });
+  back.onclick = () => move(-1);
+  forward.onclick = () => move(1);
+  carousel.onscroll = window.onresize = update;
+  update();
+}
