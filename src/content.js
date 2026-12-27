@@ -176,4 +176,4 @@ export const education = [
   ['PES University', 'B.Tech in Computer Science', '2022 to 2026', 'AI and machine learning, with a CGPA of 8.70. I led the machine learning club’s technical team, and won the IEEE PES Hackathon and the IEEE NITK Capture the Flag.'],
 ];
 
-export const how = 'Most of these side projects were built with Claude Code over Christmas 2026. The code is public, commit history included, so you can see how each one came together.';
+export const how = 'Most of these came out of Christmas 2026, with Claude Code alongside. The code is public, commit history included, so you can see how each one came together.';

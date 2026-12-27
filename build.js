@@ -24,6 +24,7 @@ ${body}
 
 const clip = p => `<video class="clip" style="view-transition-name:${p.id}" src="/media/${p.id}.mp4" poster="/media/${p.id}.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="${p.alt}"></video>`;
 
+const palette = p => Object.entries(p.colors).map(([k, v]) => `--${k}:${v}`).join(';');
 const medium = p => `<p class="medium"><span class="brand">${logosIn(`${p.line} ${p.medium}`)}</span>${p.medium}</p>`;
 
 const job = ([place, role, when, details]) => `<div class="job"><header><h3>${branded(place)}</h3><p>${role}</p><p class="medium">${when}</p></header>${Array.isArray(details)
@@ -41,7 +42,7 @@ const home = page({
   description: me.headline,
   body: `<header class="top">
   <a class="name" href="/">${me.name}</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a class="quick" href="${me.resume}">${icons.resume}<span>Resume</span></a><a class="quick" href="${me.github}">${icons.github}<span>GitHub</span></a><a class="quick" href="mailto:${me.email}">${icons.email}<span>Email</span></a></nav>
+  <nav aria-label="Main"><a class="quick" href="${me.resume}">${icons.resume}<span>Resume</span></a><a class="quick" href="${me.github}">${icons.github}<span>GitHub</span></a><a class="quick" href="mailto:${me.email}">${icons.email}<span>Email</span></a></nav>
 </header>
 <main>
   <section class="intro"><h1>${me.headline}</h1><p>${me.about}</p></section>
@@ -60,11 +61,11 @@ const home = page({
     ${education.map(job).join('\n    ')}
   </section>
   <section id="more">
-    <h2>More projects</h2>
-    <ul>${work.filter(p => !p.featured).map(p => `
-      <li><a href="/work/${p.id}.html"><img style="view-transition-name:${p.id}" src="/media/${p.id}.jpg" alt="" width="1280" height="720" loading="lazy"><h3>${p.name}<small>${logosIn(p.medium)}</small></h3><p>${p.line}</p><span>Open${icons.next}</span></a></li>`).join('')}
+    <h2>More experiments</h2>
+    <ul class="stack">${work.filter(p => !p.featured).map((p, i) => `
+      <li style="--i:${i};--name:${p.id};${palette(p)}"><a href="/work/${p.id}.html"><div><h3>${p.name}</h3><p>${p.line}</p>${medium(p)}<span>Open${icons.next}</span></div><img src="/media/${p.id}.jpg" alt="" width="1280" height="720" loading="lazy"></a></li>`).join('')}
     </ul>
-    <p class="how">${how}</p>
+    <p class="how medium">${how}</p>
   </section>
 </main>
 ${contact}`,
@@ -78,7 +79,7 @@ const project = (p, i) => {
     title: `${p.name}, by ${me.name}`,
     description: p.line,
     className: 'project',
-    style: Object.entries(p.colors).map(([k, v]) => `--${k}:${v}`).join(';'),
+    style: palette(p),
     body: `<header class="top"><a class="name" href="/">${me.name}</a><nav aria-label="Projects"><a href="/#work">All projects</a><a class="step" href="/work/${previous.id}.html">${icons.back}<span>${previous.name}</span></a><a class="step" href="/work/${next.id}.html"><span>${next.name}</span>${icons.next}</a></nav></header>
 <main>
   <div class="hero">
