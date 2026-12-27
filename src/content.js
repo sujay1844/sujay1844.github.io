@@ -148,7 +148,7 @@ export const experience = [
     ['Company settings, run by an AI agent', 'Took company settings from prototype to production, built around an AI agent with an eval suite. Customers set up fiscal calendars, store rules and marketing events by chatting or uploading PDFs, screenshots and CSVs.'],
     ['Preferences for every brand and location', 'Led a redesign of marketing preferences across the database, API and React UI, with brand-wide defaults, location overrides, role-based permissions and an audit log.'],
   ]],
-  ['Edunova', 'Co-founder', 'December 2023 to February 2025', '[Placeholder: who it was for, and what I learned.]'],
+  ['Edunova', 'Co-founder', 'December 2023 to February 2025', 'Still thinking about how to word this one...'],
   ['Research', 'First author', 'August 2024', 'A paper on <a href="https://arxiv.org/abs/2408.12850">predicting how hard a question is</a> within its subject. We scored each question in four ways, using topic modelling, knowledge graphs and information retrieval, then trained a model on those scores to predict its difficulty.'],
 ];
 
