@@ -12,20 +12,20 @@ export const me = {
 
 export const work = [
   {
+    id: 'afterimage', name: 'Afterimage', featured: true,
+    line: 'Find where a visitor got stuck, replay it, and turn it into a Playwright test.',
+    medium: 'TypeScript, SQLite and a 7.8 KB recorder',
+    alt: 'A customer presses Pay now in a coffee shop’s checkout and nothing happens. Afterimage then replays the visit and shows the error.',
+    colors: { bg: '#12201c', ink: '#f1f8f3', soft: '#74d6ae' },
+    code: repo('afterimage'),
+  },
+  {
     id: 'select-linux', name: 'SELECT linux', featured: true,
     line: 'Linux booting inside Postgres on a RISC-V CPU written in PL/pgSQL.',
     medium: 'RV32IMA with virtual memory, no C extensions',
     alt: 'A terminal where SELECT * FROM linux prints a kernel log and a shell prompt, then a deleted folder comes back after ROLLBACK.',
     colors: { bg: '#0b0f14', ink: '#eef3f1', soft: '#7fcfa3' },
     demo: ['Get linux.sql', `${repo('select-linux')}/releases/latest`, 'download'], code: repo('select-linux'),
-  },
-  {
-    id: 'afterimage', name: 'Afterimage', featured: true,
-    line: 'Session replay, written from scratch to find out how tools like PostHog work.',
-    medium: 'TypeScript, SQLite and a 7.8 KB recorder',
-    alt: 'A customer presses Pay now in a coffee shop’s checkout and nothing happens. Afterimage then replays the visit and shows the error.',
-    colors: { bg: '#12201c', ink: '#f1f8f3', soft: '#74d6ae' },
-    code: repo('afterimage'),
   },
   {
     id: 'one-click', name: 'One click', featured: true,
@@ -88,13 +88,33 @@ export const work = [
 export const experience = [
   ['Loop AI', 'Software Engineer', 'May 2025 to December 2026', [
     ['A marketing product for restaurants', 'Owned a marketing automation product across frontend, backend and data, as one of two engineers. It launched 100,000+ campaigns for 150+ restaurant brands in 2026.'],
-    ['A redesign shaped by customer calls', 'Led a redesign of the product’s most used screens. Studied 40+ customer calls, PostHog behaviour and support tickets to decide what to change, then built the new pages in React.'],
+    ['A redesign shaped by customer calls', 'Led a redesign of the product’s most used screens. Studied 40+ customer calls, PostHog behaviour and support tickets to decide what to change, then built the new pages in React.', '/loop-redesign.html'],
     ['Company settings, run by an AI agent', 'Took company settings from prototype to production, built around an AI agent with an eval suite. Customers set up fiscal calendars, store rules and marketing events by chatting or uploading PDFs, screenshots and CSVs.'],
     ['Preferences for every brand and location', 'Led a redesign of marketing preferences across the database, API and React UI, with brand-wide defaults, location overrides, role-based permissions and an audit log.'],
   ]],
-  ['Edunova', 'Co-founder', 'December 2023 to February 2025', 'An AI startup that writes question papers. I built the LLM agents that turn a user’s requirements into a paper, and the Go backend behind them, from API design and login to storage, with MongoDB, SQLite and Firebase Auth. I also built most of the React app.'],
+  ['Edunova', 'Co-founder', 'December 2023 to February 2025', '[Placeholder: who it was for, and what I learned.]'],
   ['Research', 'First author', 'August 2024', 'A paper on <a href="https://arxiv.org/abs/2408.12850">predicting how hard a question is</a> within its subject. We scored each question in four ways, using topic modelling, knowledge graphs and information retrieval, then trained a model on those scores to predict its difficulty.'],
 ];
+
+export const story = {
+  title: 'A redesign shaped by customer calls',
+  line: 'Restaurants use this page at Loop AI to check whether their marketing worked. The layout was good. Using it was hard.',
+  parts: [
+    ['What people struggled with', `<p>The page compares two date ranges. It called them the “reference period” and the “evaluation period”. In 40+ recorded calls, no customer used those words unprompted. They said “before and after”.</p>
+      <p>Usage data agreed. People kept changing the dates, and most never opened the numbers for each location.</p>`],
+    ['What I changed my mind about', `<p>My first design replaced the side-by-side numbers with cards, a chart and a written summary. A stakeholder told me the old layout was one of the cleanest views in the product, and asked whether the real problem was speed.</p>
+      <p>They were right about the layout. The next day I shared a version that kept it and fixed how you use it.</p>`],
+    ['What shipped', `<ul>
+      <li>The ranges became “before” and “current”, with one click for the previous 28 days or the same dates last year.</li>
+      <li>The numbers for each location are always on the page, not behind a switch.</li>
+      <li>A warning shows when the ranges overlap or differ in length.</li>
+      <li>Locations missing from either range are listed, and one checkbox leaves them out.</li>
+      <li>Load time went from about 10 seconds to 4.</li>
+      </ul>`],
+    ['What I got wrong', `<p>I also dropped the organic sales figure. On launch day, a colleague came out of a demo asking where it went. The fix was merged 18 minutes later.</p>
+      <p>Usage data had shown me what people clicked, not which numbers they relied on. Now I’d ask the people who present a page before removing anything from it.</p>`],
+  ],
+};
 
 export const education = [
   ['PES University', 'B.Tech in Computer Science', '2022 to 2026', 'AI and machine learning, with a CGPA of 8.70. I led the machine learning club’s technical team, and won the IEEE PES Hackathon and the IEEE NITK Capture the Flag.'],

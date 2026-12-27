@@ -1,5 +1,5 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { me, work, experience, education, how } from './src/content.js';
+import { me, work, experience, story, education, how } from './src/content.js';
 import { icons } from './src/icons.js';
 import { branded, logosIn } from './src/logos.js';
 
@@ -25,8 +25,14 @@ ${body}
 const clip = p => `<video class="clip" style="view-transition-name:${p.id}" src="/media/${p.id}.mp4" poster="/media/${p.id}.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="${p.alt}"></video>`;
 
 const job = ([place, role, when, details]) => `<div class="job"><header><h3>${branded(place)}</h3><p>${role}</p><p class="medium">${when}</p></header>${Array.isArray(details)
-  ? `<ul class="points">${details.map(([title, text]) => `<li><h4>${title}</h4><p>${branded(text)}</p></li>`).join('')}</ul>`
+  ? `<ul class="points">${details.map(([title, text, href]) => `<li><h4>${title}</h4><p>${branded(text)}</p>${href ? `<a class="read" href="${href}">Read the story${icons.next}</a>` : ''}</li>`).join('')}</ul>`
   : `<p>${branded(details)}</p>`}</div>`;
+
+const contact = `<footer>
+  <h2>Get in touch</h2>
+  <a class="email" href="mailto:${me.email}">${me.email}</a>
+  <nav aria-label="Elsewhere"><a href="${me.resume}">${icons.resume}Resume</a><a href="${me.github}">${icons.github}GitHub</a><a href="${me.linkedin}">${icons.linkedin}LinkedIn</a></nav>
+</footer>`;
 
 const home = page({
   title: `${me.name}, software engineer`,
@@ -59,11 +65,7 @@ const home = page({
     <p class="how">${branded(how)}</p>
   </section>
 </main>
-<footer>
-  <h2>Get in touch</h2>
-  <a class="email" href="mailto:${me.email}">${me.email}</a>
-  <nav aria-label="Elsewhere"><a href="${me.resume}">${icons.resume}Resume</a><a href="${me.github}">${icons.github}GitHub</a><a href="${me.linkedin}">${icons.linkedin}LinkedIn</a></nav>
-</footer>`,
+${contact}`,
 });
 
 const project = (p, i) => {
@@ -86,9 +88,21 @@ const project = (p, i) => {
   });
 };
 
+const redesign = page({
+  title: `${story.title}, by ${me.name}`,
+  description: story.line,
+  body: `<header class="top"><a class="name" href="/">${me.name}</a><nav aria-label="Main"><a href="/#experience">${icons.back}Experience</a></nav></header>
+<main>
+  <section class="intro"><h1>${story.title}</h1><p>${story.line}</p></section>
+  ${story.parts.map(([title, text]) => `<section class="job story"><h2>${title}</h2><div>${text}</div></section>`).join('\n  ')}
+</main>
+${contact}`,
+});
+
 const out = new URL('dist/', import.meta.url);
 rmSync(out, { recursive: true, force: true });
 cpSync(new URL('public/', import.meta.url), out, { recursive: true });
 mkdirSync(new URL('work/', out));
 writeFileSync(new URL('index.html', out), home);
+writeFileSync(new URL('loop-redesign.html', out), redesign);
 work.forEach((p, i) => writeFileSync(new URL(`work/${p.id}.html`, out), project(p, i)));
