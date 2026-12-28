@@ -30,7 +30,7 @@ const medium = p => `<p class="medium"><span class="brand">${logosIn(`${p.line} 
 const piece = (p, h) => `
       <a class="piece" href="/work/${p.id}.html">
         ${clip(p)}
-        <div class="label"><${h}>${p.name}${icons.play}</${h}><p>${p.line}</p>${medium(p)}</div>
+        <div class="label"><${h}>${p.name}${icons.next}</${h}><p>${p.line}</p>${medium(p)}</div>
       </a>`;
 
 const job = ([place, role, when, details]) => `<div class="job"><header><h3>${branded(place)}</h3><p>${role}</p><p class="medium">${when}</p></header>${Array.isArray(details)
@@ -48,7 +48,7 @@ const home = page({
   description: me.headline,
   body: `<header class="top">
   <a class="name" href="/">${me.name}</a>
-  <nav aria-label="Main"><a class="quick" href="${me.resume}">${icons.resume}<span>Resume</span></a><a class="quick" href="${me.github}">${icons.github}<span>GitHub</span></a><a class="quick" href="mailto:${me.email}">${icons.email}<span>Email</span></a></nav>
+  <nav aria-label="Main"><a class="quick" href="${me.resume}">${icons.resume}<span>Resume</span></a><a class="quick" href="${me.github}">${icons.github}<span>GitHub</span></a><a class="quick" href="${me.linkedin}">${icons.linkedin}<span>LinkedIn</span></a><a class="quick" href="mailto:${me.email}">${icons.email}<span>Email</span></a></nav>
 </header>
 <main>
   <section class="intro"><h1>${me.headline}</h1><div><p>${me.about}</p><a class="read" href="${me.read[1]}">${me.read[0].replace(/\S+$/, last => `<span class="brand">${last}${icons.next}</span>`)}</a></div></section>
@@ -115,5 +115,6 @@ rmSync(out, { recursive: true, force: true });
 cpSync(new URL('public/', import.meta.url), out, { recursive: true });
 mkdirSync(new URL('work/', out));
 writeFileSync(new URL('index.html', out), home);
+writeFileSync(new URL('work/index.html', out), '<!doctype html><title>Work</title><meta http-equiv="refresh" content="0; url=/#work">');
 writeFileSync(new URL('loop-redesign.html', out), redesign);
 work.forEach(p => writeFileSync(new URL(`work/${p.id}.html`, out), project(p)));
