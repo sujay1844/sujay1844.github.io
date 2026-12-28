@@ -35,7 +35,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px }
 .wall .clip { max-height: max(26svh, 150px); object-position: bottom }
 .label { display: grid; gap: 4px; padding-top: 16px }
 .label :is(h2, h3) { font-size: 1.375rem }
-.label .icon { display: none; width: .6em; height: .6em; vertical-align: .06em; color: var(--soft) }
+.label .icon { width: .8em; height: .8em; vertical-align: -.06em; color: var(--soft) }
 .piece:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
 .toggle { font: inherit; color: inherit; background: none; border: 1px solid; border-radius: 99px; padding: 9px 18px; cursor: pointer }
 .toggle .icon { width: .85em; height: .85em; vertical-align: -.06em }
@@ -155,6 +155,7 @@ thead th { color: var(--soft) }
   .actions a { flex: 1 0 auto; min-width: max-content; font-size: 1rem; padding-inline: 12px; text-align: center }
   .intro > *, .job > *, .job > :last-child { grid-column: 1 / -1 !important }
   .intro .read { font-size: .9rem }
+  .peek { box-shadow: 0 -1px #d5d5d0 }
   .points { grid-template-columns: 1fr; gap: 26px }
   .quick, .step { position: relative }
   :is(.quick, .step) span { position: absolute; right: 0; clip-path: inset(50%); white-space: nowrap }
@@ -171,7 +172,7 @@ thead th { color: var(--soft) }
   .intro > * { grid-column: 1 / -1 !important }
   .intro h1 { font-size: 1.6rem }
   .intro > :last-child { font-size: .9375rem; line-height: 1.4 }
-  .peek { padding-block: 6px; font-size: 1.25rem }
+  .peek { padding-block: 6px; font-size: 1.25rem; box-shadow: 0 -1px #d5d5d0 }
   .project .top { position: static }
   .hero { padding-block: 0 8px }
   .pitch h1 { font-size: 2.2rem }
@@ -185,7 +186,6 @@ thead th { color: var(--soft) }
   .wall .label { padding: 0 }
   .actions a { flex: none; padding-inline: 24px }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .label .icon { display: inline } }
 @supports (animation-timeline: scroll()) {
   .peek .icon { animation: fade linear both; animation-timeline: scroll(); animation-range: 0 200px }
   @keyframes fade { to { opacity: 0 } }
