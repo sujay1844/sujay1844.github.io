@@ -148,7 +148,7 @@ export const experience = [
   ['Loop AI', 'Software Engineer, intern until June 2026', 'May 2025 to December 2026', [
     ['A marketing product for restaurants', 'Owned a marketing automation product across frontend, backend and data, as one of two engineers. It launched 100,000+ campaigns for 150+ restaurant brands in 2026.'],
     ['A redesign shaped by customer calls', 'Led a redesign of the product’s most used screens. Studied 40+ customer calls, PostHog behaviour and support tickets to decide what to change, then built the new pages in React.', '/loop-redesign.html'],
-    ['Company settings, run by an AI agent', 'Took company settings from prototype to production, built around an AI agent with an eval suite. Customers set up fiscal calendars, store rules and marketing events by chatting or uploading PDFs, screenshots and CSVs.'],
+    ['Company settings, run by an AI agent', 'Took company settings from prototype to production, built around an AI agent with an eval suite. Customers can set up fiscal calendars, store rules and marketing events by chatting or uploading PDFs, screenshots and CSVs.'],
     ['Preferences for every brand and location', 'Led a redesign of marketing preferences across the database, API and React UI, with brand-wide defaults, location overrides, role-based permissions and an audit log.'],
   ]],
   ['Edunova', 'Co-founder', 'December 2023 to February 2025', 'Still thinking about how to word this one...'],
