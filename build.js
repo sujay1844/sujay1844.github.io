@@ -3,13 +3,23 @@ import { me, work, experience, story, education, how } from './src/content.js';
 import { icons } from './src/icons.js';
 import { branded, logosIn } from './src/logos.js';
 
-const page = ({ title, description, body, className = '', style = '' }) => `<!doctype html>
+const site = 'https://sujay1844.github.io'; // link previews need full addresses
+
+const page = ({ title, description, path, picture, body, className = '', style = '' }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>${title}</title>
 <meta name="description" content="${description}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${me.name}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${site}${path}">
+${picture ? `<meta property="og:image" content="${site}/media/${picture.id}.jpg">
+<meta property="og:image:alt" content="${picture.alt}">
+<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23161616'/><rect x='8' y='8' width='16' height='16' fill='%23f7f7f5'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +56,8 @@ const contact = `<footer>
 const home = page({
   title: `${me.name}, software engineer`,
   description: me.headline,
+  path: '/',
+  picture: work.find(p => p.id === 'select-linux'), // its still is the easiest to read when small
   body: `<header class="top">
   <a class="name" href="/">${me.name}</a>
   <nav aria-label="Main"><a class="quick" href="${me.resume}">${icons.resume}<span>Resume</span></a><a class="quick" href="${me.github}">${icons.github}<span>GitHub</span></a><a class="quick" href="${me.linkedin}">${icons.linkedin}<span>LinkedIn</span></a><a class="quick" href="mailto:${me.email}">${icons.email}<span>Email</span></a></nav>
@@ -79,6 +91,8 @@ const project = p => {
   return page({
     title: `${p.name}, by ${me.name}`,
     description: p.line,
+    path: `/work/${p.id}.html`,
+    picture: p,
     className: 'project',
     style: Object.entries(p.colors).map(([k, v]) => `--${k}:${v}`).join(';'),
     body: `<header class="top"><a class="name" href="/">${me.name}</a><nav aria-label="Projects"><a href="/#work">All projects</a><a class="step" href="/work/${previous.id}.html">${icons.back}<span>${previous.name}</span></a><a class="step" href="/work/${next.id}.html"><span>${next.name}</span>${icons.next}</a></nav></header>
@@ -102,6 +116,7 @@ const project = p => {
 const redesign = page({
   title: `${story.title}, by ${me.name}`,
   description: story.line,
+  path: me.read[1],
   body: `<header class="top"><a class="name" href="/">${me.name}</a><nav aria-label="Main"><a href="/#experience">${icons.back}Experience</a></nav></header>
 <main>
   <section class="intro"><h1>${story.title}</h1><p>${story.line}</p></section>
